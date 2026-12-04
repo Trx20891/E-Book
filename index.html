@@ -99,9 +99,9 @@ const fsOut=()=>{if(!isFs())return;try{const p=(document.exitFullscreen||documen
 document.addEventListener('pointerup',()=>{if(cur)fsIn()});
 function mani(s){const n=s.title||'B-Manga',ic=s.favicon||s.logo,m={name:n,short_name:n.slice(0,12),start_url:'./',scope:'./',display:'fullscreen',display_override:['fullscreen','standalone'],background_color:'#07090d',theme_color:'#07090d',icons:ic?[{src:new URL(ic,location.href).href,sizes:'192x192',type:'image/png'}]:[]},k=document.createElement('link');k.rel='manifest';k.href=URL.createObjectURL(new Blob([JSON.stringify(m)],{type:'application/manifest+json'}));document.head.append(k)}
 const up=(el,u)=>{const i=new Image();i.src=u;i.decode().then(()=>el.style.backgroundImage=`url(${u})`).catch(()=>{})};
-/* thickness is always automatic from the page count (real A5 width = 148 mm): more pages = thicker, fewer pages = thinner */
+/* thickness = value set in Studio (b.spine), otherwise automatic from the page count (A5 width = 148 mm) */
 const thickMm=n=>Math.min(60,Math.max(2,Math.round(((n||50)*.065+1.5)*2)/2));
-function b3d(b,w){const h=w*b.ratio,d=Math.max(3,w*thickMm(b.n)/148),e=document.createElement('div');e.className='bk'+(b.dir==='rtl'?' rtl':'');e.style.cssText=`--w:${w}px;--h:${h}px;--d:${d}px;--col:${b.col||'#222'}`;
+function b3d(b,w){const h=w*(b.ratio||1.45),d=Math.max(3,w*(b.spine>0?b.spine:thickMm(b.n))/148),e=document.createElement('div');e.className='bk'+(b.dir==='rtl'?' rtl':'');e.style.cssText=`--w:${w}px;--h:${h}px;--d:${d}px;--col:${b.col||'#222'}`;
  e.innerHTML='<i class="fr"></i><i class="bc"></i><i class="sp"></i><i class="pe"></i><i class="tp"></i><i class="bt"></i>';const q=s=>e.querySelector(s);if(b.lq)q('.fr').style.backgroundImage=`url(${b.lq})`;up(q('.fr'),FR(b));up(q('.bc'),BK(b));up(q('.sp'),SP(b));return e}
 function spin(el,st){let a=-28,v=reduce?0:15,idle=v,dr=false,lx=0,lt=0,last=performance.now();
  let on=1;const f=t=>{if(!on)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(document.body.classList.contains('reading')){requestAnimationFrame(f);return}if(!dr)v+=(idle-v)*Math.min(1,dt*1.5);a+=v*dt;el.style.transform=`rotateX(-9deg) rotateY(${a}deg)`;requestAnimationFrame(f)};
@@ -130,11 +130,12 @@ function brand(s){const y=new Date().getFullYear(),t=s.title||'B-Manga',tg=s.tag
  $('fcp').textContent=(s.copy!==undefined?s.copy:'© {year} {title}').replace(/\{year\}/g,y).replace(/\{title\}/g,t);
  const cr=s.credit!==undefined?s.credit:'Design by RAFID AHAMMED';if(cr){if(s.creditUrl&&safe(s.creditUrl)){const a=document.createElement('a');a.href=s.creditUrl;a.target='_blank';a.rel='noopener';a.textContent=cr;$('fcr').append(a)}else $('fcr').textContent=cr}}
 let lib={site:{},sections:[],books:[]};
-async function init(){try{const r=await fetch('library.json',{cache:'no-cache'});if(r.ok)lib=await r.json()}catch(e){}
+let lastJ='',rfT=0;
+async function init(){try{const r=await fetch('library.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const t=await r.text();lib=JSON.parse(t);lastJ=t}}catch(e){}
  const s=lib.site||{};brand(s);mani(s);document.body.classList.toggle('glass',!!s.glass);if(s.accent)document.documentElement.style.setProperty('--ac',s.accent);
  books=(lib.books||[]).slice().sort((a,b)=>b.created-a.created);if(!books.length){$('hr').innerHTML='<div class="empty">Your library is empty for now.</div>';return}
- const last=books.find(b=>b.slug===decodeURIComponent(location.hash.slice(1)))||books.find(b=>b.slug===LS.g('bs:last'))||books[0];hero(last);$('sc').hidden=false;grid(books);
- $('sq').oninput=e=>{const q=e.target.value.toLowerCase();grid(books.filter(b=>(b.title+' '+(b.author||'')).toLowerCase().includes(q)))};
+ const last=books.find(b=>b.slug===(()=>{try{return decodeURIComponent(location.hash.slice(1))}catch(e){return ''}})())||books.find(b=>b.slug===LS.g('bs:last'))||books[0];hero(last);$('sc').hidden=false;grid(books);
+ $('sq').oninput=e=>{const q=e.target.value.toLowerCase();grid(books.filter(b=>(b.title+' '+(b.author||'')+' '+(b.genre||'')).toLowerCase().includes(q)))};
  const o=books.find(b=>b.slug===LS.g('bs:open'));if(o)openR(o,true)}
 let I=0,N=0,PR=1.4,RT=false,A=-1,busy=false,R=null,g=null,sT,hT,pT,wm=new Set();const bx=$('bx'),sg=$('sg'),hud=$('hud');
 const mk=()=>{const d=document.createElement('div');d.className='pg';d.innerHTML='<img decoding="async" draggable="false" alt=""><div class="shd"></div>';d.im=d.firstChild;d.sh=d.lastChild;d._i=-1;d.im.onerror=()=>{if(d._i<0||!cur)return;const f=fU(d._i);if(f&&!d.im.src.endsWith(f))d.im.src=f};return d};
@@ -145,7 +146,7 @@ function place(){for(const k of['p','c','n']){const e=R[k];e.getAnimations().for
  R.n.style.zIndex=1;R.c.style.zIndex=2;R.p.style.zIndex=3;R.p.style.transform=`rotateY(${A*110}deg)`;bind(R.p,I-1);bind(R.c,I);bind(R.n,I+1);lab()}
 function lab(){const L=I+1;$('rc').textContent=L+' / '+N;$('rs').value=L;LS.s('bs:p:'+cur.slug,L);LS.s('bs:last',cur.slug);
  if(!hud.classList.contains('on')){const p=$('pl');p.textContent=L+' / '+N;p.classList.add('on');clearTimeout(pT);pT=setTimeout(()=>p.classList.remove('on'),1400)}
- clearTimeout(sT);sT=setTimeout(()=>{const i=I,e=R.c;warm();ahead(i);if(i<=0||i>=N-1||e._f)return;const u=fU(i),im=new Image();im.src=u;im.decode().then(()=>{if(I===i&&R.c===e&&e._i===i){e.im.src=u;e._f=1}}).catch(()=>{})},340)}
+ clearTimeout(sT);sT=setTimeout(()=>{if(!cur||!R)return;const i=I,e=R.c;warm();ahead(i);if(i<=0||i>=N-1||e._f)return;const u=fU(i),im=new Image();im.src=u;im.decode().then(()=>{if(I===i&&R.c===e&&e._i===i){e.im.src=u;e._f=1}}).catch(()=>{})},340)}
 async function turn(d,p0){if(busy)return;const t=I+d;if(t<0||t>=N)return;busy=true;const mv=d>0?R.c:R.p,un=d>0?R.n:R.c,h0=d>0?p0:1-p0,h1=d>0?1:0,o={duration:Math.max(200,620*Math.abs(h1-h0)),easing:'cubic-bezier(.3,.1,.2,1)',fill:'forwards'};
  const a=mv.animate([{transform:`rotateY(${A*h0*110}deg)`},{transform:`rotateY(${A*h1*110}deg)`}],o);un.sh.animate([{opacity:.45*(1-h0)},{opacity:.45*(1-h1)}],o);mv.sh.animate([{opacity:.5*h0},{opacity:.5*h1}],o);try{await a.finished}catch(e){}
  if(d>0)[R.p,R.c,R.n]=[R.c,R.n,R.p];else[R.p,R.c,R.n]=[R.n,R.p,R.c];I=t;place();busy=false}
@@ -178,5 +179,7 @@ $('rs').oninput=e=>{if(busy)return;I=+e.target.value-1;place();showHud(true)};
 addEventListener('keydown',e=>{if(!cur)return;const r=RT?-1:1;if(e.key==='ArrowRight')turn(r,0);else if(e.key==='ArrowLeft')turn(-r,0);else if(e.key===' ')turn(1,0);else if(e.key==='Escape')$('rx').click()});
 /* service worker removed: it was intercepting /admin/ and showing this page instead of Studio. Clean up any old one. */
 if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister())).catch(()=>{});if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k))).catch(()=>{})}
+/* pick up changes made in Studio when the visitor returns to the tab */
+document.addEventListener('visibilitychange',async()=>{if(document.hidden||cur||!lastJ||Date.now()-rfT<20000)return;rfT=Date.now();try{const r=await fetch('library.json?t='+Date.now(),{cache:'no-store'});if(r.ok&&(await r.text())!==lastJ)location.reload()}catch(e){}});
 init();
 </script></body></html>
