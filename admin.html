@@ -70,6 +70,10 @@ main{max-width:860px;margin:auto;padding:26px 20px 90px}.pn{padding:26px;margin-
 <label>Copyright line <span style="opacity:.6">( {year} and {title} are filled in automatically )</span></label><input id="fcp"><div class="r"><div><label>Credit text</label><input id="fcr"></div><div><label>Credit link (optional)</label><input id="fcu" placeholder="https://"></div></div></div>
 </div></main></div><div id="pm" hidden><div class="pc glass"><div class="ph"><h3 id="pt">Publishing…</h3><button class="btn g ic" id="phid" hidden>Hide</button></div><div class="ring"><svg viewBox="0 0 120 120"><circle class="rb" cx="60" cy="60" r="52"/><circle class="rf" id="rf" cx="60" cy="60" r="52"/></svg><b id="pp">0%</b></div><div class="eta" id="pe">Estimating time…</div><div class="pgb big"><i id="pbar2" style="width:0"></i></div><ul id="ps"></ul><div class="note">You can switch tabs or apps while this runs. Closing the page stops it (full quality resumes next time you open Studio).</div></div></div><button class="btn ic" id="mp" hidden></button>
 <div class="toast" id="ts"></div>
+<script>
+/* remove any old service worker that could show the main website instead of Studio */
+if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(rs=>{if(rs.length){Promise.all(rs.map(r=>r.unregister())).then(()=>{if(window.caches)caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));if(!sessionStorage.getItem('swfix')){sessionStorage.setItem('swfix','1');location.reload()}})}}).catch(()=>{})}
+</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(4,'0'),LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
