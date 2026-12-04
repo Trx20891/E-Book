@@ -1,94 +1,122 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Bookshelf Admin</title>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Studio</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07090d"><meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f4f1ec;--fg:#1d2430;--mu:#6b7380;--cd:#fff;--bd:#e2ddd4;--ac:#b8862b;color-scheme:light dark}
-@media(prefers-color-scheme:dark){:root{--bg:#0f131a;--fg:#e9edf3;--mu:#8e98a8;--cd:#1a212b;--bd:#2a3340}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-.w{max-width:780px;margin:auto;padding:32px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-h1{font:700 26px Georgia,serif;margin:0}a{color:var(--ac);font-weight:600;text-decoration:none}
-section{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:22px;margin-bottom:20px}section[hidden]{display:none}
-h2{margin:0 0 14px;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--mu)}
-label{display:block;font-size:13px;color:var(--mu);margin:12px 0 4px}
-input,select,textarea{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--fg);font:inherit}
-input[type=color]{padding:2px;height:40px}input[type=checkbox]{width:auto}.r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.chk{display:flex;gap:8px;align-items:center;color:var(--fg);font-size:14px}
-button{background:var(--ac);color:#fff;border:0;border-radius:10px;padding:11px 20px;font:600 14px inherit;font-family:inherit;cursor:pointer;margin-top:16px}button:disabled{opacity:.5}
-button.d{background:none;color:#c0392b;border:1px solid var(--bd);margin:0;padding:6px 12px}progress{width:100%;margin-top:12px}.note{font-size:12px;color:var(--mu);margin-top:6px}
-.it{display:flex;gap:14px;align-items:center;padding:12px 0;border-top:1px solid var(--bd)}.it:first-of-type{border-top:0}.it div{flex:1}.it small{color:var(--mu);display:block}
-</style></head><body><div class="w">
-<div class="top"><h1>Bookshelf Admin</h1><a href="index.html">View website →</a></div>
-<section id="s0"><h2>1 · Connect your GitHub repository</h2>
-<div class="r"><div><label>Owner (username)</label><input id="go" placeholder="your-username"></div><div><label>Repository</label><input id="gr" placeholder="my-bookshelf"></div></div>
-<div class="r"><div><label>Branch</label><input id="gb" value="main"></div><div><label>Access token</label><input id="gt" type="password" placeholder="github_pat_…"></div></div>
-<label class="chk"><input id="gm" type="checkbox"> Remember on this device</label>
-<div class="note">Use a fine-grained token limited to this repository with <b>Contents: Read and write</b>. The repository must already contain at least one commit (for example a README).</div>
-<button id="cn">Connect</button><div class="note" id="cm"></div></section>
-<div id="app" hidden>
-<section><h2>2 · Site settings</h2><label>Site title</label><input id="st" placeholder="My Library"><label>Tagline</label><input id="sg" placeholder="Featured">
-<label>Accent colour</label><input id="sa" type="color" value="#b8862b"><button id="ss">Save settings</button><div class="note" id="sm"></div></section>
-<section><h2>3 · Add a book</h2>
-<div class="r"><div><label>Title</label><input id="bt"></div><div><label>Author</label><input id="ba"></div></div>
-<label>Description (shown on the website and back cover)</label><textarea id="bd" rows="3"></textarea>
-<label>Cover image</label><input id="bc" type="file" accept="image/*">
+:root{--bg:#07090d;--fg:#eef1f6;--mu:#8b95a7;--bd:rgba(255,255,255,.09);--ac:#f5b84b;--e:cubic-bezier(.2,.8,.2,1);color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.55 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+.amb{position:fixed;inset:-10%;z-index:-1;background:radial-gradient(50% 40% at 80% 0,#f5b84b22,transparent 70%),radial-gradient(45% 40% at 5% 100%,#6366f128,transparent 70%)}
+.brand{display:flex;align-items:center;gap:11px;font:700 17px Sora}.brand b{width:30px;height:30px;border-radius:10px;background:linear-gradient(135deg,var(--ac),#fff5)}
+.glass{background:linear-gradient(180deg,#ffffff0e,#ffffff05);border:1px solid var(--bd);border-radius:20px;backdrop-filter:blur(14px)}
+#lg{min-height:100vh;display:grid;place-items:center;padding:20px}.lc{width:min(440px,100%);padding:34px;animation:rise .8s var(--e)}@keyframes rise{from{opacity:0;transform:translateY(20px)}}
+.lc h1{font:700 26px Sora;margin:22px 0 4px}.lc p{color:var(--mu);margin:0 0 20px}
+label{display:block;font-size:12.5px;color:var(--mu);margin:14px 0 6px;font-weight:500}
+input,select,textarea{width:100%;padding:12px 14px;border:1px solid var(--bd);border-radius:12px;background:#ffffff0a;color:var(--fg);font:inherit;outline:0;transition:border-color .25s,background .25s}
+input:focus,select:focus,textarea:focus{border-color:var(--ac);background:#ffffff10}input[type=color]{padding:3px;height:44px}input[type=checkbox]{width:auto}select option{background:#12161d}.r{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--fg);font-size:14px;margin-top:16px;cursor:pointer}.chk input{accent-color:var(--ac);width:18px;height:18px}
+.btn{border:0;border-radius:12px;padding:13px 22px;font:600 14.5px Inter;color:#15110a;cursor:pointer;background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff));transition:transform .3s var(--e),opacity .3s,box-shadow .3s}
+.btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 10px 24px -8px var(--ac)}.btn:disabled{opacity:.35;cursor:default}.btn.g{background:#ffffff12;color:var(--fg);border:1px solid var(--bd)}.btn.w{width:100%;margin-top:22px}
+.note{font-size:12.5px;color:var(--mu);margin-top:8px}.err{color:#ff7b7b;font-size:13px;margin-top:12px;min-height:18px}
+.bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:14px;padding:12px 22px;background:#07090dd9;backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);flex-wrap:wrap}
+.tabs{display:flex;gap:4px;background:#ffffff0a;padding:4px;border-radius:13px;margin-left:12px}.tabs button{border:0;background:none;color:var(--mu);padding:8px 16px;border-radius:10px;font:500 14px Inter;cursor:pointer;transition:all .3s var(--e)}.tabs button.on{background:#ffffff1a;color:#fff}
+.sp{flex:1}.chip{font-size:13px;color:var(--mu);display:flex;align-items:center;gap:8px}.chip i{width:8px;height:8px;border-radius:50%;background:#4ade80}.chip.d{color:var(--ac)}.chip.d i{background:var(--ac);animation:pl 1.4s infinite}@keyframes pl{50%{opacity:.3}}
+#gp{position:fixed;top:0;left:0;height:3px;width:0;background:var(--ac);z-index:9;transition:width .3s}
+main{max-width:860px;margin:auto;padding:26px 20px 90px}.pn{padding:26px;margin-bottom:20px;animation:rise .6s var(--e)}.pn h2{font:700 18px Sora;margin:0 0 4px}.pn>p{color:var(--mu);margin:0 0 6px}
+.drop{display:block;border:1.5px dashed #ffffff2b;border-radius:16px;padding:22px;text-align:center;color:var(--mu);cursor:pointer;margin-top:0;transition:all .3s var(--e)}.drop:hover,.drop.ov{border-color:var(--ac);background:#f5b84b10;color:var(--fg)}.drop input{display:none}.drop img{max-height:120px;border-radius:8px;display:block;margin:0 auto 8px}.drop b{color:var(--fg);font-weight:500}
+.pgb{height:6px;background:#ffffff14;border-radius:6px;overflow:hidden;margin-top:16px}.pgb i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),#fff8);transition:width .25s}
+.bk{display:flex;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--bd)}.bk:first-of-type{border-top:0}.bk img{width:50px;height:70px;object-fit:cover;border-radius:6px;background:#222}.bk .m{flex:1;min-width:0}.bk .m b{display:block;font:600 15px Sora;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bk small{color:var(--mu)}
+.bk .ed{grid-column:1/-1}.bk.del{opacity:.45}.tag{font-size:11px;padding:2px 9px;border-radius:99px;background:#f5b84b22;color:var(--ac);margin-left:8px;font-weight:600}.panel{padding:4px 0 18px;border-top:1px dashed var(--bd)}
+.ic{padding:9px 14px;font-size:13px}.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,30px);background:#161b24;border:1px solid var(--bd);padding:12px 20px;border-radius:14px;opacity:0;transition:all .4s var(--e);z-index:20;max-width:90%}.toast.on{opacity:1;transform:translate(-50%,0)}
+[hidden]{display:none!important}
+</style></head><body><div class="amb"></div><div id="gp"></div>
+<div id="lg"><div class="lc glass"><div class="brand"><b></b>Studio</div><h1>Welcome back</h1><p>Sign in with your repository to manage your library.</p>
+<div id="lf"><div class="r"><div><label>GitHub username</label><input id="go" autocomplete="off"></div><div><label>Repository</label><input id="gr" autocomplete="off"></div></div>
+<div class="r"><div><label>Branch</label><input id="gb" value="main"></div><div><label>Access token</label><input id="gt" type="password" autocomplete="off"></div></div>
+<label class="chk"><input id="gm" type="checkbox" checked> Remember this device (sign in automatically)</label><button class="btn w" id="cn">Sign in</button></div><div class="err" id="le"></div></div></div>
+<div id="app" hidden><div class="bar"><div class="brand"><b></b>Studio</div><div class="tabs" id="tb"><button class="on" data-t="lib">Library</button><button data-t="add">Add book</button><button data-t="site">Site</button></div><div class="sp"></div>
+<div class="chip" id="st"><i></i><span>All changes saved</span></div><button class="btn g ic" id="dc" disabled>Discard</button><button class="btn ic" id="sv" disabled>Save changes</button><button class="btn g ic" id="so" title="Sign out">⎋</button></div>
+<main>
+<div id="t-lib"><div class="pn glass"><h2>Your library</h2><p>Edits stay as drafts until you press <b>Save changes</b>.</p><div id="ls"></div></div></div>
+<div id="t-add" hidden><div class="pn glass"><h2>Add a book</h2><p>The pages are prepared in your browser in two sizes: a fast preview and a full-quality version.</p>
+<div class="r"><div><label>Title</label><input id="bt"></div><div><label>Author</label><input id="ba"></div></div><label>Description</label><textarea id="bd" rows="3"></textarea>
+<div class="r" style="margin-top:14px"><div><label>Cover image</label><label class="drop" id="dc1"><img hidden><span><b>Choose</b> or drop an image</span><input id="bc" type="file" accept="image/*"></label></div>
+<div><label>Book PDF</label><label class="drop" id="dc2"><span><b>Choose</b> or drop a PDF</span><input id="bp" type="file" accept="application/pdf"></label></div></div>
 <label class="chk"><input id="bw" type="checkbox"> Cover is a full wrap (back + spine + front)</label>
-<div class="r"><div><label>Spine share of wrap width (%)</label><input id="bs" type="number" value="1.6" step="0.1" min="0.5" max="10"></div><div><label>Real spine thickness (mm)</label><input id="bm" type="number" value="5" step="0.5" min="2" max="30"></div></div>
+<div class="r"><div><label>Spine share of wrap (%)</label><input id="bs" type="number" value="1.6" step="0.1" min="0.5" max="10"></div><div><label>Real spine thickness (mm)</label><input id="bm" type="number" value="5" step="0.5" min="2" max="30"></div></div>
 <div class="r"><div><label>Reading direction</label><select id="bdir"><option value="ltr">Left to right</option><option value="rtl">Right to left (manga)</option></select></div><div><label>Spine colour (front-only covers)</label><input id="bk" type="color" value="#1a2a44"></div></div>
-<label>Book PDF</label><input id="bp" type="file" accept="application/pdf">
-<div class="r"><div><label>Page render width</label><select id="bw2"><option value="1600">1600 px</option><option value="2000" selected>2000 px (recommended)</option><option value="2600">2600 px (largest)</option></select></div>
-<div><label>Image quality</label><select id="bq"><option value="png">Lossless PNG (very large files)</option><option value="0.98" selected>JPEG 98% (near-lossless)</option><option value="0.92">JPEG 92% (smaller)</option></select></div></div>
-<div class="note">Pages are saved as separate image files in <b>books/&lt;book-name&gt;/pages/</b>. Use pages with the same proportions as the cover (for example A5). Images can never be sharper than the PDF's own pictures.</div>
-<button id="go2">Build and upload to repository</button><progress id="pr" value="0" max="1" hidden></progress><div class="note" id="bm2"></div></section>
-<section><h2>Library</h2><div id="ls"></div></section></div></div>
+<div class="r"><div><label>Page width</label><select id="bw2"><option value="1600">1600 px</option><option value="2000" selected>2000 px · recommended</option><option value="2600">2600 px · largest</option></select></div><div><label>Quality</label><select id="bq"><option value="0.98" selected>Maximum · 98%</option><option value="png">Lossless PNG · huge files</option><option value="0.9">Balanced · 90%</option></select></div></div>
+<button class="btn w" id="go2">Prepare book</button><div class="pgb" id="pb" hidden><i></i></div><div class="note" id="bm2"></div></div></div>
+<div id="t-site" hidden><div class="pn glass"><h2>Site</h2><p>Appearance of your public library.</p><label>Site title</label><input id="sti" placeholder="My Library"><label>Accent colour</label><input id="sa" type="color" value="#f5b84b"></div></div>
+</main></div><div class="toast" id="ts"></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <script>
-const $=i=>document.getElementById(i),pad=n=>String(n).padStart(4,'0');
-const U='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([`importScripts("${U}pdf.worker.min.js")`],{type:'text/javascript'}));
-let cfg={},lib={site:{},books:[]};
-const gh=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.o}/${cfg.r}${p}`,{...o,headers:{Authorization:'Bearer '+cfg.t,Accept:'application/vnd.github+json','Content-Type':'application/json',...(o.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,160));return r.json()});
+const $=i=>document.getElementById(i),pad=n=>String(n).padStart(4,'0'),LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
+const PU='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([`importScripts("${PU}pdf.worker.min.js")`],{type:'text/javascript'}));
+let cfg=null,lib=null,draft=null,pend=[],dirty=false,tt;const cl=o=>JSON.parse(JSON.stringify(o));
+const toast=m=>{const t=$('ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),3800)};
+const gb=p=>($('gp').style.width=p+'%');
+const gh=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.o}/${cfg.r}${p}`,{...o,headers:{Authorization:'Bearer '+cfg.t,Accept:'application/vnd.github+json','Content-Type':'application/json',...(o.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));return r.json()});
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
 async function commit(files,dels,msg,prog){const ref=await gh(`/git/ref/heads/${cfg.b}`),pc=await gh(`/git/commits/${ref.object.sha}`),tree=[];let k=0;
- for(const f of files){const content=f.text!=null?btoa(unescape(encodeURIComponent(f.text))):await b64(f.blob);const bl=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:bl.sha});prog&&prog(++k,files.length)}
+ for(const f of files){const c=f.text!=null?btoa(unescape(encodeURIComponent(f.text))):await b64(f.blob),bl=await gh('/git/blobs',{method:'POST',body:JSON.stringify({content:c,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:bl.sha});prog&&prog(++k,files.length)}
  dels.forEach(p=>tree.push({path:p,mode:'100644',type:'blob',sha:null}));
  const nt=await gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:pc.tree.sha,tree})}),nc=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:nt.sha,parents:[ref.object.sha]})});
  await gh(`/git/refs/heads/${cfg.b}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})})}
-async function loadLib(){try{lib=await gh(`/contents/library.json?ref=${cfg.b}`,{headers:{Accept:'application/vnd.github.raw+json'}})}catch(e){lib={site:{},books:[]}}lib.site=lib.site||{};lib.books=lib.books||[]}
-const libFile=()=>({path:'library.json',text:JSON.stringify(lib,null,2)});
-$('cn').onclick=async()=>{cfg={o:$('go').value.trim(),r:$('gr').value.trim(),b:$('gb').value.trim()||'main',t:$('gt').value.trim()};const m=$('cm');
- if(!cfg.o||!cfg.r||!cfg.t){m.textContent='Please fill in owner, repository and token.';return}m.textContent='Connecting…';
- try{await gh('');await gh(`/git/ref/heads/${cfg.b}`);await loadLib();$('gm').checked?localStorage.setItem('gh',JSON.stringify(cfg)):localStorage.removeItem('gh');
-  $('s0').hidden=true;$('app').hidden=false;$('st').value=lib.site.title||'';$('sg').value=lib.site.tagline||'';if(lib.site.accent)$('sa').value=lib.site.accent;list()}
- catch(e){m.textContent='Could not connect: '+e.message}};
-$('ss').onclick=async()=>{$('ss').disabled=true;lib.site={title:$('st').value.trim(),tagline:$('sg').value.trim(),accent:$('sa').value};
- try{await commit([libFile()],[],'Update site settings');$('sm').textContent='Settings saved to the repository.'}catch(e){$('sm').textContent='Error: '+e.message}$('ss').disabled=false};
-function list(){const L=$('ls');L.innerHTML=lib.books.length?'':'<div class="note">No books yet.</div>';
- lib.books.slice().sort((a,b)=>b.created-a.created).forEach(b=>{const e=document.createElement('div');e.className='it';e.innerHTML=`<div><b></b><small>${b.n} pages · ${b.dir==='rtl'?'Right to left':'Left to right'} · books/${b.slug}/</small></div><button class="d">Delete</button>`;
- e.querySelector('b').textContent=b.title;e.querySelector('button').onclick=async()=>{if(!confirm('Delete "'+b.title+'" from the repository?'))return;
-  const d=[`front.${b.ext}`,`back.${b.ext}`,`spine.${b.ext}`].map(f=>`books/${b.slug}/${f}`);for(let i=1;i<=b.n;i++)d.push(`books/${b.slug}/pages/${pad(i)}.${b.ext}`);
-  lib.books=lib.books.filter(x=>x.slug!==b.slug);try{await commit([libFile()],d,'Delete '+b.title)}catch(x){alert(x.message)}list()};L.append(e)})}
-const img=f=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)});
-const blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
-function crop(im,sx,sw){const c=document.createElement('canvas');c.width=Math.round(sw);c.height=im.naturalHeight;c.getContext('2d').drawImage(im,sx,0,sw,im.naturalHeight,0,0,c.width,c.height);return c}
-function solid(col,w,h,fn){const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,w,h);fn&&fn(x,w,h);return c}
+async function loadLib(){try{lib=await gh(`/contents/library.json?ref=${cfg.b}`,{headers:{Accept:'application/vnd.github.raw+json'}})}catch(e){lib={}}lib.site=lib.site||{};lib.books=lib.books||[]}
+async function connect(c,rem){cfg=c;await gh('');await gh(`/git/ref/heads/${cfg.b}`);await loadLib();rem?LS.s('bs:gh',JSON.stringify(cfg)):LS.d('bs:gh');draft=cl(lib);$('lg').hidden=true;$('app').hidden=false;pend=[];dirty=false;fill();render();status()}
+$('cn').onclick=async()=>{const c={o:$('go').value.trim(),r:$('gr').value.trim(),b:$('gb').value.trim()||'main',t:$('gt').value.trim()};if(!c.o||!c.r||!c.t){$('le').textContent='Please fill in every field.';return}
+ $('cn').disabled=true;$('cn').textContent='Signing in…';$('le').textContent='';try{await connect(c,$('gm').checked)}catch(e){$('le').textContent='Could not sign in: '+e.message}$('cn').disabled=false;$('cn').textContent='Sign in'};
+$('so').onclick=()=>{if(dirty&&!confirm('You have unsaved changes. Sign out anyway?'))return;dirty=false;LS.d('bs:gh');location.reload()};
+$('tb').onclick=e=>{const t=e.target.dataset.t;if(!t)return;[...$('tb').children].forEach(b=>b.classList.toggle('on',b===e.target));['lib','add','site'].forEach(x=>$('t-'+x).hidden=x!==t)};
+function status(){const s=$('st');s.className='chip'+(dirty?' d':'');s.lastChild.textContent=dirty?'Unsaved changes':'All changes saved';$('sv').disabled=$('dc').disabled=!dirty}
+const mark=()=>{dirty=true;status()};addEventListener('beforeunload',e=>{if(dirty){e.preventDefault();e.returnValue=''}});
+function fill(){$('sti').value=draft.site.title||'';$('sa').value=draft.site.accent||'#f5b84b'}
+$('sti').oninput=e=>{draft.site.title=e.target.value;mark()};$('sa').oninput=e=>{draft.site.accent=e.target.value;mark()};
+const bu=b=>b._u||`books/${b.slug}/front.${b.ext}?v=${b.created}`;
+function render(){const L=$('ls');L.innerHTML=draft.books.length?'':'<p class="note">No books yet. Open “Add book” to create your first one.</p>';
+ draft.books.slice().sort((a,b)=>b.created-a.created).forEach(b=>{const e=document.createElement('div');e.className='bk'+(b._del?' del':'');e.style.flexWrap='wrap';
+  e.innerHTML=`<img alt=""><div class="m"><b></b><small>${b.n} pages · ${b.dir==='rtl'?'Right to left':'Left to right'}</small></div><button class="btn g ic ed1">${b._del?'Undo':'Edit'}</button><button class="btn g ic dl" style="color:#ff7b7b">${b._del?'':'Delete'}</button>`;
+  e.querySelector('img').src=bu(b);const bb=e.querySelector('b');bb.textContent=b.title;if(b._new)bb.insertAdjacentHTML('beforeend','<span class="tag">NEW</span>');if(b._del)bb.insertAdjacentHTML('beforeend','<span class="tag" style="background:#ff7b7b22;color:#ff7b7b">REMOVING</span>');
+  e.querySelector('.dl').hidden=b._del;e.querySelector('.ed1').onclick=()=>{if(b._del){b._del=false;mark();render();return}
+   let p=e.querySelector('.panel');if(p){p.remove();return}p=document.createElement('div');p.className='panel ed';p.style.width='100%';
+   p.innerHTML=`<div class="r"><div><label>Title</label><input data-k="title"></div><div><label>Author</label><input data-k="author"></div></div><label>Description</label><textarea data-k="desc" rows="3"></textarea><div class="r"><div><label>Reading direction</label><select data-k="dir"><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></div><div><label>Spine (mm)</label><input data-k="spine" type="number" step="0.5"></div></div>`;
+   p.querySelectorAll('[data-k]').forEach(i=>{i.value=b[i.dataset.k]||'';i.oninput=()=>{b[i.dataset.k]=i.type==='number'?+i.value:i.value;mark();if(i.dataset.k==='title')bb.firstChild.textContent=i.value}});e.append(p)};
+  e.querySelector('.dl').onclick=()=>{if(b._new){draft.books=draft.books.filter(x=>x!==b);pend=pend.filter(f=>!f.path.startsWith(`books/${b.slug}/`))}else b._del=true;mark();render()};L.append(e)})}
+const paths=b=>{const p=['front','back','spine'].map(x=>`books/${b.slug}/${x}.${b.ext}`);for(let i=1;i<=b.n;i++){p.push(`books/${b.slug}/pages/${pad(i)}.${b.ext}`,`books/${b.slug}/thumbs/${pad(i)}.${b.px||b.ext}`)}return p};
+$('sv').onclick=async()=>{if(!dirty)return;$('sv').disabled=$('dc').disabled=true;$('sv').textContent='Saving…';
+ try{const dels=[];draft.books.filter(b=>b._del&&!b._new).forEach(b=>dels.push(...paths(b)));const keep=draft.books.filter(b=>!b._del).map(b=>Object.fromEntries(Object.entries(b).filter(([k])=>k[0]!=='_'))),out={site:draft.site,books:keep};
+  const files=pend.filter(f=>keep.some(b=>f.path.startsWith(`books/${b.slug}/`)));files.push({path:'library.json',text:JSON.stringify(out,null,2)});
+  await commit(files,dels,'Update library',(i,n)=>gb(i/n*100));gb(100);setTimeout(()=>gb(0),600);lib=cl(out);draft=cl(out);pend=[];dirty=false;render();status();toast('Saved to your repository ✓')}
+ catch(e){toast('Save failed: '+e.message);dirty=true;status()}$('sv').textContent='Save changes';status()};
+$('dc').onclick=()=>{if(!confirm('Discard all unsaved changes?'))return;draft=cl(lib);pend=[];dirty=false;fill();render();status();toast('Changes discarded')};
+function dz(id,inp,cb){const d=$(id),i=$(inp);['dragover','dragenter'].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.add('ov')}));['dragleave','drop'].forEach(e=>d.addEventListener(e,()=>d.classList.remove('ov')));
+ d.addEventListener('drop',x=>{x.preventDefault();if(x.dataTransfer.files.length){i.files=x.dataTransfer.files;i.dispatchEvent(new Event('change'))}});i.onchange=()=>i.files[0]&&cb(i.files[0],d)}
+dz('dc1','bc',(f,d)=>{const im=d.querySelector('img');im.src=URL.createObjectURL(f);im.hidden=false;d.querySelector('span').textContent=f.name});dz('dc2','bp',(f,d)=>d.querySelector('span').textContent=f.name);
+const img=f=>new Promise(r=>{const i=new Image();i.onload=()=>r(i);i.src=URL.createObjectURL(f)}),blobOf=(c,t,q)=>new Promise(r=>c.toBlob(r,t,q));
+const cv=(w,h)=>{const c=document.createElement('canvas');c.width=Math.max(1,Math.round(w));c.height=Math.max(1,Math.round(h));return c};
+const sc=(c,w)=>{if(c.width<=w)return c;const o=cv(w,c.height*w/c.width),x=o.getContext('2d');x.imageSmoothingQuality='high';x.drawImage(c,0,0,o.width,o.height);return o};
+const crop=(im,sx,sw)=>{const c=cv(sw,im.naturalHeight);c.getContext('2d').drawImage(im,sx,0,sw,im.naturalHeight,0,0,c.width,c.height);return c};
+const solid=(col,w,h,fn)=>{const c=cv(w,h),x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,w,h);fn&&fn(x,w,h);return c};
 function wrapT(x,t,px,py,mw,lh){let l='';for(const w of t.split(/\s+/)){const s=l+w+' ';if(x.measureText(s).width>mw&&l){x.fillText(l,px,py);py+=lh;l=w+' '}else l=s}x.fillText(l,px,py)}
-async function covers(f,wrap,sp,dir,col,title,desc,T,Q){const im=await img(f),W=im.naturalWidth,H=im.naturalHeight;let fr,bk,spn,fw=W;
+async function covers(f,wrap,sp,dir,col,title,desc,enc){const im=await img(f),W=im.naturalWidth,H=im.naturalHeight;let fr,bk,spn,fw=W;
  if(wrap){const sw=W*sp/100;fw=(W-sw)/2;const a=crop(im,0,fw),s=crop(im,fw,sw),b=crop(im,fw+sw,fw);[fr,spn,bk]=dir==='rtl'?[a,s,b]:[b,s,a]}else fr=crop(im,0,W);
  const ratio=H/fw,F=1200,FH=Math.round(F*ratio);
  spn=spn||solid(col,100,FH,(x,w,h)=>{x.translate(w/2,h/2);x.rotate(Math.PI/2);x.fillStyle='#fff';x.font='bold 54px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText(title.slice(0,40),0,0)});
  bk=bk||solid(col,F,FH,(x,w)=>{x.fillStyle='#fff';x.font='bold 56px Georgia';x.fillText(title.slice(0,24),90,170);x.font='34px Georgia';wrapT(x,desc,90,250,w-180,50)});
- return{ratio,front:await blobOf(fr,T,Q),back:await blobOf(bk,T,Q),spine:await blobOf(spn,T,Q)}}
-async function pages(file,W,T,Q,prog){const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[];let pr=1.4;
- for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),v0=p.getViewport({scale:1}),v=p.getViewport({scale:W/v0.width}),c=document.createElement('canvas');c.width=Math.round(v.width);c.height=Math.round(v.height);if(i===1)pr=c.height/c.width;
- await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(await blobOf(c,T,Q));prog(i,pdf.numPages);c.width=c.height=1}return{out,pr}}
-$('go2').onclick=async()=>{const t=$('bt').value.trim(),cf=$('bc').files[0],pf=$('bp').files[0],m=$('bm2'),png=$('bq').value==='png',T=png?'image/png':'image/jpeg',Q=png?undefined:+$('bq').value,ext=png?'png':'jpg';
- if(!t||!cf||!pf){m.textContent='Please enter a title and choose both a cover image and a PDF.';return}
- let slug=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'book';if(lib.books.some(b=>b.slug===slug))slug+='-'+Date.now().toString(36).slice(-4);
- $('go2').disabled=true;$('pr').hidden=false;const dir=$('bdir').value;
- try{m.textContent='Processing cover…';const c=await covers(cf,$('bw').checked,+$('bs').value,dir,$('bk').value,t,$('bd').value||'',T,Q);
-  const pg=await pages(pf,+$('bw2').value,T,Q,(i,n)=>{$('pr').max=n;$('pr').value=i;m.textContent=`Rendering page ${i} of ${n}…`});
-  const base='books/'+slug+'/',files=[{path:base+'front.'+ext,blob:c.front},{path:base+'back.'+ext,blob:c.back},{path:base+'spine.'+ext,blob:c.spine}];pg.out.forEach((b,i)=>files.push({path:`${base}pages/${pad(i+1)}.${ext}`,blob:b}));
-  lib.books.push({slug,title:t,author:$('ba').value.trim(),desc:$('bd').value.trim(),dir,spine:+$('bm').value,ratio:c.ratio,pr:pg.pr,n:pg.out.length,ext,created:Date.now()});files.push(libFile());
-  try{await commit(files,[],'Add book: '+t,(i,n)=>{$('pr').max=n;$('pr').value=i;m.textContent=`Uploading file ${i} of ${n}…`});m.textContent='Done! Your book is in the repository. The website updates after GitHub Pages redeploys (usually under a minute).';list()}
-  catch(e){lib.books.pop();throw e}}catch(e){m.textContent='Something went wrong: '+e.message}
- $('go2').disabled=false;$('pr').hidden=true};
-try{const s=JSON.parse(localStorage.getItem('gh')||'null');if(s){$('go').value=s.o;$('gr').value=s.r;$('gb').value=s.b;$('gt').value=s.t;$('gm').checked=true}}catch(e){}
+ const s1=cv(16,16*ratio).getContext('2d');s1.drawImage(fr,0,0,s1.canvas.width,s1.canvas.height);const lq=s1.canvas.toDataURL('image/jpeg',.6),o=cv(1,1).getContext('2d');o.drawImage(fr,0,0,1,1);const d=o.getImageData(0,0,1,1).data,hx='#'+[...d].slice(0,3).map(v=>v.toString(16).padStart(2,'0')).join('');
+ return{ratio,lq,col:hx,front:await enc(sc(fr,2400)),back:await enc(sc(bk,2400)),spine:await enc(spn)}}
+async function pages(file,W,enc,tenc,prog){const pdf=await pdfjsLib.getDocument({data:await file.arrayBuffer()}).promise,out=[],th=[];let pr=1.4;
+ for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i),v0=p.getViewport({scale:1}),v=p.getViewport({scale:W/v0.width}),c=cv(v.width,v.height);if(i===1)pr=c.height/c.width;
+ await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;out.push(await enc(c));th.push(await tenc(sc(c,800)));prog(i,pdf.numPages)}return{out,th,pr}}
+$('go2').onclick=async()=>{const t=$('bt').value.trim(),cf=$('bc').files[0],pf=$('bp').files[0],m=$('bm2');if(!t||!cf||!pf){toast('Add a title, a cover image and a PDF first.');return}
+ const web=await new Promise(r=>{const c=cv(1,1);c.toBlob(b=>r(!!b&&b.type==='image/webp'),'image/webp')}),png=$('bq').value==='png',Q=png?undefined:+$('bq').value,T=png?'image/png':web?'image/webp':'image/jpeg',ext=png?'png':web?'webp':'jpg',TT=web?'image/webp':'image/jpeg',px=web?'webp':'jpg';
+ const enc=c=>blobOf(c,T,Q),tenc=c=>blobOf(c,TT,.8);let slug=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'book';if(draft.books.some(b=>b.slug===slug))slug+='-'+Date.now().toString(36).slice(-4);
+ $('go2').disabled=true;$('pb').hidden=false;const bar=$('pb').firstChild,dir=$('bdir').value;
+ try{m.textContent='Preparing cover…';const c=await covers(cf,$('bw').checked,+$('bs').value,dir,$('bk').value,t,$('bd').value||'',enc);
+  const pg=await pages(pf,+$('bw2').value,enc,tenc,(i,n)=>{bar.style.width=i/n*100+'%';m.textContent=`Rendering page ${i} of ${n}…`});
+  const base=`books/${slug}/`,F=[{path:base+'front.'+ext,blob:c.front},{path:base+'back.'+ext,blob:c.back},{path:base+'spine.'+ext,blob:c.spine}];pg.out.forEach((b,i)=>F.push({path:`${base}pages/${pad(i+1)}.${ext}`,blob:b}));pg.th.forEach((b,i)=>F.push({path:`${base}thumbs/${pad(i+1)}.${px}`,blob:b}));
+  pend.push(...F);draft.books.push({slug,title:t,author:$('ba').value.trim(),desc:$('bd').value.trim(),dir,spine:+$('bm').value,ratio:c.ratio,pr:pg.pr,n:pg.out.length,ext,px,created:Date.now(),lq:c.lq,col:c.col,_new:true,_u:URL.createObjectURL(c.front)});
+  mark();render();m.textContent='';bar.style.width='0';$('pb').hidden=true;['bt','ba','bd'].forEach(i=>$(i).value='');toast('Book prepared — press “Save changes” to publish it.');$('tb').children[0].click()}
+ catch(e){m.textContent='Something went wrong: '+e.message}$('go2').disabled=false};
+(async()=>{const s=LS.g('bs:gh');if(!s)return;try{const c=JSON.parse(s);$('go').value=c.o;$('gr').value=c.r;$('gb').value=c.b;$('lf').hidden=true;$('le').textContent='Signing you in…';await connect(c,true)}catch(e){$('lf').hidden=false;$('le').textContent='Automatic sign-in failed: '+e.message}})();
 </script></body></html>
