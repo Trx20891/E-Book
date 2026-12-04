@@ -18,7 +18,28 @@
     "glass": true,
     "domain": "b-manga.goldenerabd.shop"
   },
-  "sections": [],
+  "sections": [
+    {
+      "id": "smx8xhrg3fkh",
+      "name": "Manga",
+      "desc": ""
+    },
+    {
+      "id": "smx8xicxxv4g",
+      "name": "Nobel",
+      "desc": ""
+    },
+    {
+      "id": "smx8xih7qafh",
+      "name": "Story",
+      "desc": ""
+    },
+    {
+      "id": "smx8xiqkcdwz",
+      "name": "Islamic",
+      "desc": ""
+    }
+  ],
   "books": [
     {
       "slug": "boruto-two-blue-vortex-vol-1",
