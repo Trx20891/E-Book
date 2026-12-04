@@ -34,7 +34,8 @@ main{max-width:860px;margin:auto;padding:26px 20px 90px}.pn{padding:26px;margin-
 #ps{list-style:none;padding:0;margin:16px 0 0}#ps li{display:flex;gap:12px;align-items:center;padding:9px 0;color:var(--mu);transition:color .3s;font-size:14px}#ps li.on{color:var(--fg)}#ps li.ok{color:#4ade80}#ps li em{margin-left:auto;font-style:normal;font-size:12.5px}
 .ck{width:22px;height:22px;border-radius:50%;border:2px solid #ffffff2b;display:grid;place-items:center;font-size:12px;flex:none;transition:all .3s}#ps li.on .ck{border-color:var(--ac);border-top-color:transparent;animation:spn 1s linear infinite}#ps li.ok .ck{border-color:#4ade80;background:#4ade8022;animation:pop .45s}#ps li.ok .ck::after{content:"✓"}@keyframes spn{to{transform:rotate(360deg)}}@keyframes pop{50%{transform:scale(1.35)}}
 #mp{position:fixed;left:18px;bottom:24px;z-index:25;box-shadow:0 10px 30px -8px var(--ac)}
-[hidden]{display:none!important}@media(max-width:560px){.r,.lr{grid-template-columns:1fr}}
+.sc{width:18px;height:18px;accent-color:var(--ac);flex:none}.qs{width:auto;max-width:150px;padding:8px 10px;font-size:13px}.lt{display:grid;grid-template-columns:1fr 190px;gap:8px;margin:14px 0 6px}.bbar{padding:18px;margin:12px 0;border-color:var(--ac)}
+[hidden]{display:none!important}@media(max-width:560px){.r,.lr,.lt{grid-template-columns:1fr}}
 </style></head><body><div class="amb"></div><div id="gp"></div>
 <div id="lg"><div class="lc glass"><div class="brand"><b></b>Studio</div><h1>Welcome back</h1><p>Sign in with your repository to manage your library.</p>
 <div id="lf"><div class="r"><div><label>GitHub username</label><input id="go" autocomplete="off"></div><div><label>Repository</label><input id="gr" autocomplete="off"></div></div>
@@ -43,7 +44,11 @@ main{max-width:860px;margin:auto;padding:26px 20px 90px}.pn{padding:26px;margin-
 <div id="app" hidden><div class="bar"><div class="brand"><b></b>Studio</div><div class="tabs" id="tb"><button class="on" data-t="lib">Library</button><button data-t="add">Add book</button><button data-t="sec">Sections</button><button data-t="site">Site</button></div><div class="sp"></div>
 <div class="chip" id="st"><i></i><span>All changes saved</span></div><button class="btn g ic" id="dc" disabled>Discard</button><button class="btn ic" id="sv" disabled>Save changes</button><button class="btn g ic" id="so" title="Sign out">⎋</button></div>
 <main>
-<div id="t-lib"><div class="pn glass"><h2>Your library</h2><p>Edits stay as drafts until you press <b>Save changes</b>.</p><div id="ls"></div></div></div>
+<div id="t-lib"><div class="pn glass"><h2>Your library</h2><p>Edits stay as drafts until you press <b>Save changes</b>.</p><div class="lt"><input id="lq" placeholder="Search library"><select id="lsf"></select></div><label class="chk" style="margin:6px 0 0"><input id="lall" type="checkbox"> Select all shown</label>
+<div id="xb" class="bbar glass" hidden><b id="xn">0 selected</b><div class="r"><div><label>Section</label><select id="xs"></select></div><div><label>Reading direction</label><select id="xd"><option value="">— keep as is —</option><option value="ltr">Left to right</option><option value="rtl">Right to left</option></select></div></div>
+<div class="r"><div><label>Language</label><input id="xl" placeholder="keep as is"></div><div><label>Author</label><input id="xa" placeholder="keep as is"></div></div><div class="r"><div><label>Genre / tags</label><input id="xg" placeholder="keep as is"></div><div><label>Year</label><input id="xy" type="number" placeholder="keep as is"></div></div>
+<label class="chk"><input id="xga" type="checkbox"> Add tags to existing ones (instead of replacing)</label><div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap"><button class="btn ic" id="xap">Apply to selected</button><button class="btn g ic" id="xdl" style="color:#ff7b7b">Delete selected</button><button class="btn g ic" id="xcl">Clear selection</button></div></div>
+<div id="ls"></div></div></div>
 <div id="t-add" hidden><div class="pn glass"><h2>Add a book</h2><p>Add as many books as you like to the queue, then press <b>Save changes</b> once: everything is prepared, uploaded and bound together. Sharp previews go live first; full quality follows in the background.</p>
 <div class="r"><div><label>Title</label><input id="bt"></div><div><label>Author</label><input id="ba"></div></div><label>Description</label><textarea id="bd" rows="3"></textarea><div class="r"><div><label>Genre / tags (comma separated)</label><input id="bg"></div><div><label>Language</label><input id="bn" placeholder="en / bn / ja"></div></div><div class="r"><div><label>Year</label><input id="by" type="number"></div><div></div></div>
 <label>Section</label><select id="bsec"></select>
@@ -64,7 +69,7 @@ main{max-width:860px;margin:auto;padding:26px 20px 90px}.pn{padding:26px;margin-
 <div><label>Share image (1200×630)</label><label class="drop" id="z3"><img hidden><span><b>Choose</b> image</span><input type="file" accept="image/*"></label></div></div>
 <label class="chk"><input id="sgl" type="checkbox"> Liquid glass effect (iOS-style glass buttons, cards &amp; bars)</label><div class="note">Favicon is made from the logo if you leave it empty. Images are resized automatically.</div></div>
 <div class="pn glass"><h2>Search &amp; sharing</h2><p>Shown in Google, WhatsApp and Facebook previews.</p><label>Description</label><textarea id="sd" rows="2" placeholder="A short description of your website"></textarea>
-<label>Website address</label><input id="su" placeholder="https://trx20891.github.io/E-Book/"><label>Custom domain (GitHub Pages — point your DNS CNAME first)</label><input id="scd" placeholder="b-manga.gondenerabd.shop"><div class="r"><div><label>Google Search Console code</label><input id="sgv"></div><div><label>Bing Webmaster code</label><input id="sbv"></div></div><label class="chk"><input id="six" type="checkbox"> Allow search engines to list this website</label></div>
+<label>Website address</label><input id="su" placeholder="https://trx20891.github.io/E-Book/"><label>Custom domain (GitHub Pages — point your DNS CNAME first)</label><input id="scd" placeholder="b-manga.goldenerabd.shop"><div class="r"><div><label>Google Search Console code</label><input id="sgv"></div><div><label>Bing Webmaster code</label><input id="sbv"></div></div><label class="chk"><input id="six" type="checkbox"> Allow search engines to list this website</label></div>
 <div class="pn glass"><h2>Header menu</h2><p>Links shown at the top of every page.</p><div id="nvl"></div><button class="btn g ic add" id="nva">+ Add link</button></div>
 <div class="pn glass"><h2>Footer</h2><p>Text, links, copyright and credit at the bottom.</p><label>About text</label><textarea id="fa" rows="2"></textarea><label>Footer links</label><div id="ftl"></div><button class="btn g ic add" id="fta">+ Add link</button>
 <label>Copyright line <span style="opacity:.6">( {year} and {title} are filled in automatically )</span></label><input id="fcp"><div class="r"><div><label>Credit text</label><input id="fcr"></div><div><label>Credit link (optional)</label><input id="fcu" placeholder="https://"></div></div></div>
@@ -78,10 +83,11 @@ if('serviceWorker'in navigator){navigator.serviceWorker.getRegistrations().then(
 <script>
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(4,'0'),LS={g:k=>{try{return localStorage.getItem(k)}catch(e){return null}},s:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}},d:k=>{try{localStorage.removeItem(k)}catch(e){}}};
 const PU='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([`importScripts("${PU}pdf.worker.min.js")`],{type:'text/javascript'}));
-let cfg=null,lib=null,draft=null,pend=[],dirty=false,tt,upg='';const cl=o=>JSON.parse(JSON.stringify(o)),TW=900,CH=25;
+let cfg=null,lib=null,draft=null,pend=[],dirty=false,tt,upg='',lastRemote='';const sel=new Set(),OPEN=new Set(),LF={q:'',s:'*'},ROOT=location.origin+location.pathname.replace(/[^/]*$/,'').replace(/admin\/$/,''),rel=p=>/^(https?:|blob:|data:)/.test(p)?p:ROOT+p;const cl=o=>JSON.parse(JSON.stringify(o)),TW=900,CH=25;
 const toast=m=>{const t=$('ts');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('on'),4800)},gb=p=>($('gp').style.width=p+'%');
 const hd=a=>({Authorization:'Bearer '+cfg.t,Accept:a||'application/vnd.github+json'});
 const gh=(p,o={})=>fetch(`https://api.github.com/repos/${cfg.o}/${cfg.r}${p}`,{...o,headers:{...hd(),'Content-Type':'application/json',...(o.headers||{})}}).then(async r=>{if(!r.ok)throw new Error(r.status+' '+(await r.text()).slice(0,140));return r.json()});
+const ghBlob=p=>fetch(`https://api.github.com/repos/${cfg.o}/${cfg.r}/contents/${p}?ref=${cfg.b}`,{headers:hd('application/vnd.github.raw+json')}).then(r=>{if(!r.ok)throw new Error('cover not found');return r.blob()});
 const ghT=p=>fetch(`https://api.github.com/repos/${cfg.o}/${cfg.r}${p}`,{headers:hd('application/vnd.github.raw+json')}).then(r=>{if(!r.ok)throw new Error(r.status);return r.text()});
 const b64=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result.split(',')[1]);f.readAsDataURL(b)});
 const rt=async f=>{for(let k=0;;k++){try{return await f()}catch(e){if(k>=3)throw e;await new Promise(r=>setTimeout(r,1500*(k+1)))}}};
@@ -92,7 +98,7 @@ async function commit(files,dels,msg,prog){const ref=await gh(`/git/ref/heads/${
  dels.forEach(p=>tree.push({path:p,mode:'100644',type:'blob',sha:null}));
  const nt=await rt(()=>gh('/git/trees',{method:'POST',body:JSON.stringify({base_tree:pc.tree.sha,tree})})),nc=await gh('/git/commits',{method:'POST',body:JSON.stringify({message:msg,tree:nt.sha,parents:[ref.object.sha]})});
  await gh(`/git/refs/heads/${cfg.b}`,{method:'PATCH',body:JSON.stringify({sha:nc.sha})})}
-async function loadLib(){try{lib=await gh(`/contents/library.json?ref=${cfg.b}`,{headers:{Accept:'application/vnd.github.raw+json'}})}catch(e){lib={}}lib.site=lib.site||{};lib.sections=lib.sections||[];lib.books=lib.books||[]}
+async function loadLib(){try{const t=await ghT(`/contents/library.json?ref=${cfg.b}`);lib=JSON.parse(t);lastRemote=t}catch(e){if(!/^404/.test(e.message))throw e;lib={};lastRemote=''}lib.site=lib.site||{};lib.sections=lib.sections||[];lib.books=lib.books||[]}
 async function connect(c,rem){cfg=c;await gh('');await gh(`/git/ref/heads/${cfg.b}`);await loadLib();rem?LS.s('bs:gh',JSON.stringify(cfg)):LS.d('bs:gh');draft=cl(lib);$('lg').hidden=true;$('app').hidden=false;pend=[];dirty=false;fill();render();secs();status();resumeFull()}
 $('cn').onclick=async()=>{const c={o:$('go').value.trim(),r:$('gr').value.trim(),b:$('gb').value.trim()||'main',t:$('gt').value.trim()};if(!c.o||!c.r||!c.t){$('le').textContent='Please fill in every field.';return}
  $('cn').disabled=true;$('cn').textContent='Signing in…';$('le').textContent='';try{await connect(c,$('gm').checked)}catch(e){$('le').textContent='Could not sign in: '+e.message}$('cn').disabled=false;$('cn').textContent='Sign in'};
@@ -107,19 +113,19 @@ function autoUrl(){return cfg.r.toLowerCase()===cfg.o.toLowerCase()+'.github.io'
 function led(id,key){const box=$(id);box.innerHTML='';const arr=draft.site[key]||[];arr.forEach((it,i)=>{const r=document.createElement('div');r.className='lr';r.innerHTML='<input placeholder="Label"><input placeholder="https://… or page.html"><button class="btn g ic">✕</button>';const[a,b,x]=r.children;a.value=it.t||'';b.value=it.u||'';a.oninput=()=>{it.t=a.value;mark()};b.oninput=()=>{it.u=b.value;mark()};x.onclick=()=>{arr.splice(i,1);mark();led(id,key)};box.append(r)})}
 const addL=(id,key)=>{(draft.site[key]=draft.site[key]||[]).push({t:'',u:''});mark();led(id,key)};$('nva').onclick=()=>addL('nvl','nav');$('fta').onclick=()=>addL('ftl','links');
 function fill(){FIELDS.forEach(([id,k])=>{$(id).value=draft.site[k]!==undefined?draft.site[k]:(DEF[k]||'')});$('su').placeholder=autoUrl();$('six').checked=draft.site.index!==false;$('sgl').checked=!!draft.site.glass;led('nvl','nav');led('ftl','links');
- [['z1','logo'],['z2','favicon'],['z3','og']].forEach(([z,k])=>{const im=$(z).querySelector('img');if(draft.site[k]){im.src=draft.site[k];im.hidden=false}else im.hidden=true})}
+ [['z1','logo'],['z2','favicon'],['z3','og']].forEach(([z,k])=>{const im=$(z).querySelector('img');if(draft.site[k]){im.src=rel(draft.site[k]);im.hidden=false}else im.hidden=true})}
 FIELDS.forEach(([id,k])=>$(id).addEventListener('input',e=>{draft.site[k]=e.target.value;mark()}));$('six').onchange=e=>{draft.site.index=e.target.checked;mark()};$('sgl').onchange=e=>{draft.site.glass=e.target.checked;mark()};
 /* ---------- sections ---------- */
 const sid=()=>'s'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);
 function secOpts(sel,v){sel.innerHTML='<option value="">— No section —</option>';draft.sections.forEach(s=>{const o=document.createElement('option');o.value=s.id;o.textContent=s.name||'Untitled';sel.append(o)});sel.value=v||''}
 function secs(){const L=$('sl');L.innerHTML=draft.sections.length?'':'<p class="note">No sections yet. Books without a section appear under “Library”.</p>';
  draft.sections.forEach((s,i)=>{const r=document.createElement('div');r.className='bk';r.innerHTML='<div class="m"><input placeholder="Section name"><input placeholder="Short description (optional)" style="margin-top:8px"></div><button class="btn g ic">↑</button><button class="btn g ic">↓</button><button class="btn g ic" style="color:#ff7b7b">Delete</button>';
-  const[m,u,d,x]=r.children,[a,b]=m.children;a.value=s.name||'';b.value=s.desc||'';a.oninput=()=>{s.name=a.value;mark()};b.oninput=()=>{s.desc=b.value;mark()};
+  const[m,u,d,x]=r.children,[a,b]=m.children;a.value=s.name||'';b.value=s.desc||'';a.oninput=()=>{s.name=a.value;mark()};a.onchange=()=>{secOpts($('bsec'),$('bsec').value);fOpts();bOpts();render()};b.oninput=()=>{s.desc=b.value;mark()};
   const mv=j=>{if(j<0||j>=draft.sections.length)return;[draft.sections[i],draft.sections[j]]=[draft.sections[j],draft.sections[i]];mark();secs()};u.onclick=()=>mv(i-1);d.onclick=()=>mv(i+1);
-  x.onclick=()=>{if(!confirm('Delete this section? Its books stay in your library.'))return;draft.sections.splice(i,1);draft.books.forEach(b=>{if(b.sec===s.id)b.sec=''});mark();secs();render()};L.append(r)});secOpts($('bsec'),$('bsec').value)}
+  x.onclick=()=>{if(!confirm('Delete this section? Its books stay in your library.'))return;draft.sections.splice(i,1);draft.books.forEach(b=>{if(b.sec===s.id)b.sec=''});mark();secs();render()};L.append(r)});secOpts($('bsec'),$('bsec').value);fOpts();bOpts()}
 $('sad').onclick=()=>{const n=$('san').value.trim();if(!n)return;draft.sections.push({id:sid(),name:n});$('san').value='';mark();secs()};
 /* ---------- library ---------- */
-const bu=b=>b._u||`books/${b.slug}/front.${b.ext}?v=${b.v||b.created}`;
+const bu=b=>b._u||rel(`books/${b.slug}/${b.swap?'back':'front'}.${b.ext}?v=${b.v||b.created}`);
 const autoMm=n=>Math.min(60,Math.max(2,Math.round((n*.065+1.5)*2)/2));
 const tq=ext=>[ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg',ext==='png'?undefined:(+$('bq').value||.98)];
 const pageCount=async f=>{const p=await pdfjsLib.getDocument({data:await f.arrayBuffer()}).promise,n=p.numPages;p.destroy();return n};
@@ -132,24 +138,39 @@ function panel(b,e,bb){const p=document.createElement('div');p.className='panel'
 <label>Replace cover image</label><input type="file" accept="image/*" class="fc1"><label class="chk"><input type="checkbox" class="fc2"> Full wrap (back + spine + front)</label>
 <label>Replace book PDF (all pages are re-rendered)</label><input type="file" accept="application/pdf" class="fp1">`+(part?`<label>Full quality is ${b.q}/${b.n} pages. Choose the same PDF to finish:</label><input type="file" accept="application/pdf" class="rsf"><button class="btn ic add rsb">Upload full quality</button>`:'');
  secOpts(p.querySelector('[data-k=sec]'),b.sec);
- p.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(k==='sec')return;if(i.type==='checkbox')i.checked=!!b[k];else i.value=b[k]!=null?b[k]:(k==='spc'?'#1a2a44':'');
+ p.querySelectorAll('[data-k]').forEach(i=>{const k=i.dataset.k;if(k==='sec'){i.onchange=()=>{b.sec=i.value;mark();render()};return}if(i.type==='checkbox')i.checked=!!b[k];else i.value=b[k]!=null?b[k]:(k==='spc'?'#1a2a44':'');
   i.oninput=i.onchange=()=>{if(i.type==='checkbox')b[k]=i.checked;else if(k==='spine'){b.spine=i.value===''?autoMm(b.n):+i.value;b.sauto=i.value===''}else if(i.type==='number')b[k]=i.value===''?undefined:+i.value;else b[k]=i.value;
    if(k==='spc'&&!(b._job&&b._job.cf)){b._job=b._job||{};b._job.respine=true}mark();if(k==='title')bb.firstChild.textContent=i.value}});
  p.querySelector('.au').onclick=()=>{b.spine=autoMm(b.n);b.sauto=true;p.querySelector('[data-k=spine]').value=b.spine;mark()};
  p.querySelector('.fc1').onchange=ev=>{const f=ev.target.files[0];if(!f)return;b._job=Object.assign(b._job||{},{cf:f,wrap:p.querySelector('.fc2').checked,lay:$('bl').value,sp:+$('bs').value||1.6,respine:false});b._u=URL.createObjectURL(f);e.querySelector('img').src=b._u;mark();toast('New cover queued — press Save changes.')};
  p.querySelector('.fp1').onchange=async ev=>{const f=ev.target.files[0];if(!f)return;try{const n=await pageCount(f);b._job=Object.assign(b._job||{},{pf:f,n,W:+$('bw2').value});b.n=n;if(b.sauto!==false)b.spine=autoMm(n);p.querySelector('[data-k=spine]').value=b.spine;mark();toast(`New PDF queued (${n} pages).`)}catch(x){toast('Could not read the PDF: '+x.message)}};
  const rb=p.querySelector('.rsb');if(rb)rb.onclick=()=>{const f=p.querySelector('.rsf').files[0];if(!f)return toast('Choose the PDF first.');manualFull(b,f)};return p}
-function render(){const L=$('ls');L.innerHTML=draft.books.length?'':'<p class="note">No books yet. Open “Add book” to create your first one.</p>';
- draft.books.slice().sort((a,b)=>b.created-a.created).forEach(b=>{const e=document.createElement('div');e.className='bk'+(b._del?' del':'');const sn=(draft.sections.find(s=>s.id===b.sec)||{}).name,part=b.q!=null&&b.q<b.n&&!b._new;
-  e.innerHTML=`<img alt=""><div class="m"><b></b><small>${b.n} pages · ${b.spine||'?'} mm · ${b.dir==='rtl'?'Right to left':'Left to right'}${sn?' · <span></span>':''}${part?` · full quality ${b.q}/${b.n}`:''}</small></div><button class="btn g ic ed1">${b._del?'Undo':'Edit'}</button><button class="btn g ic dl" style="color:#ff7b7b">Delete</button>`;
-  if(sn)e.querySelector('small span').textContent=sn;e.querySelector('img').src=bu(b);const bb=e.querySelector('b');bb.textContent=b.title;if(b._new)bb.insertAdjacentHTML('beforeend','<span class="tag">NEW · QUEUED</span>');else if(b._job)bb.insertAdjacentHTML('beforeend','<span class="tag">CHANGED</span>');if(b._del)bb.insertAdjacentHTML('beforeend','<span class="tag" style="background:#ff7b7b22;color:#ff7b7b">REMOVING</span>');
-  e.querySelector('.dl').hidden=b._del;e.querySelector('.ed1').onclick=()=>{if(b._del){b._del=false;mark();render();return}const o=e.querySelector('.panel');if(o){o.remove();return}e.append(panel(b,e,bb))};
-  e.querySelector('.dl').onclick=()=>{if(b._new)draft.books=draft.books.filter(x=>x!==b);else b._del=true;mark();render()};L.append(e)})}
+const shown=()=>{const q=LF.q.toLowerCase(),sf=LF.s;return draft.books.slice().sort((a,b)=>b.created-a.created).filter(b=>(sf==='*'||(sf===''?!draft.sections.some(s=>s.id===b.sec):b.sec===sf))&&(!q||(b.title+' '+(b.author||'')+' '+(b.genre||'')).toLowerCase().includes(q)))};
+const selUi=()=>{$('xb').hidden=!sel.size;$('xn').textContent=sel.size+' selected';const l=shown();$('lall').checked=l.length>0&&l.every(b=>sel.has(b.slug))};
+const opts=(extra)=>extra+draft.sections.map(s=>`<option value="${esc(s.id)}">${esc(s.name||'Untitled')}</option>`).join('');
+function fOpts(){const s=$('lsf');s.innerHTML=opts('<option value="*">All sections</option><option value="">No section</option>');if(![...s.options].some(o=>o.value===LF.s))LF.s='*';s.value=LF.s}
+function bOpts(){const s=$('xs'),v=s.value||'*';s.innerHTML=opts('<option value="*">— keep as is —</option><option value="">— No section —</option>');s.value=[...s.options].some(o=>o.value===v)?v:'*'}
+function render(){const L=$('ls'),list=shown();L.innerHTML=list.length?'':`<p class="note">${draft.books.length?'No books match.':'No books yet. Open “Add book” to create your first one.'}</p>`;
+ [...sel].forEach(s=>{if(!draft.books.some(b=>b.slug===s&&!b._del))sel.delete(s)});
+ list.forEach(b=>{const e=document.createElement('div');e.className='bk'+(b._del?' del':'');const part=b.q!=null&&b.q<b.n&&!b._new;
+  e.innerHTML=`<input type="checkbox" class="sc" aria-label="Select"><img alt=""><div class="m"><b></b><small>${b.n} pages · ${b.spine||'?'} mm · ${b.dir==='rtl'?'Right to left':'Left to right'}${part?` · full quality ${b.q}/${b.n}`:''}</small></div><select class="qs" title="Section"></select><button class="btn g ic ed1">${b._del?'Undo':'Edit'}</button><button class="btn g ic dl" style="color:#ff7b7b">Delete</button>`;
+  const sc=e.querySelector('.sc'),qs=e.querySelector('.qs'),bb=e.querySelector('b');sc.checked=sel.has(b.slug);sc.disabled=!!b._del;sc.onchange=()=>{sc.checked?sel.add(b.slug):sel.delete(b.slug);selUi()};
+  secOpts(qs,b.sec);qs.disabled=!!b._del;qs.onchange=()=>{b.sec=qs.value;mark();const ps=e.querySelector('[data-k=sec]');if(ps)ps.value=b.sec};
+  e.querySelector('img').src=bu(b);bb.textContent=b.title;if(b._new)bb.insertAdjacentHTML('beforeend','<span class="tag">NEW · QUEUED</span>');else if(b._job)bb.insertAdjacentHTML('beforeend','<span class="tag">CHANGED</span>');if(b._del)bb.insertAdjacentHTML('beforeend','<span class="tag" style="background:#ff7b7b22;color:#ff7b7b">REMOVING</span>');
+  e.querySelector('.dl').hidden=b._del;e.querySelector('.ed1').onclick=()=>{if(b._del){b._del=false;mark();render();return}const o=e.querySelector('.panel');if(o){o.remove();OPEN.delete(b.slug);return}OPEN.add(b.slug);e.append(panel(b,e,bb))};
+  e.querySelector('.dl').onclick=()=>{OPEN.delete(b.slug);if(b._new)draft.books=draft.books.filter(x=>x!==b);else b._del=true;mark();render()};L.append(e);if(OPEN.has(b.slug)&&!b._del)e.append(panel(b,e,bb))});selUi()}
+$('lq').oninput=e=>{LF.q=e.target.value;render()};$('lsf').onchange=e=>{LF.s=e.target.value;render()};
+$('lall').onchange=e=>{shown().forEach(b=>{e.target.checked&&!b._del?sel.add(b.slug):sel.delete(b.slug)});render()};$('xcl').onclick=()=>{sel.clear();render()};
+$('xap').onclick=()=>{const bs=draft.books.filter(b=>sel.has(b.slug)&&!b._del);if(!bs.length)return;const v=k=>$(k).value.trim(),sc=$('xs').value,dr=$('xd').value,lg=v('xl'),au=v('xa'),gn=v('xg'),yr=v('xy');
+ if(sc==='*'&&!dr&&!lg&&!au&&!gn&&!yr)return toast('Choose at least one thing to change.');
+ bs.forEach(b=>{if(sc!=='*')b.sec=sc;if(dr)b.dir=dr;if(lg)b.lang=lg;if(au)b.author=au;if(yr)b.year=+yr;if(gn)b.genre=$('xga').checked&&b.genre?[...new Set((b.genre+','+gn).split(',').map(x=>x.trim()).filter(Boolean))].join(', '):gn});
+ mark();['xl','xa','xg','xy'].forEach(i=>$(i).value='');$('xs').value='*';$('xd').value='';render();toast(`Changed ${bs.length} book${bs.length>1?'s':''} — press Save changes to publish.`)};
+$('xdl').onclick=()=>{const bs=draft.books.filter(b=>sel.has(b.slug)&&!b._del);if(!bs.length||!confirm(`Delete ${bs.length} selected book(s)? This happens when you press Save changes.`))return;bs.forEach(b=>{OPEN.delete(b.slug);if(b._new)draft.books=draft.books.filter(x=>x!==b);else b._del=true});sel.clear();mark();render()};
 const paths=b=>{const np=b.q!=null?b.q:b.n,p=['front','back','spine'].map(x=>`books/${b.slug}/${x}.${b.ext}`);for(let i=1;i<=np;i++)p.push(`books/${b.slug}/pages/${pad(i)}.${b.ext}`);if(b.px)for(let i=1;i<=b.n;i++)p.push(`books/${b.slug}/thumbs/${pad(i)}.${b.px}`);return p};
 /* ---------- SEO ---------- */
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 const DD='B-Manga is a free online manga library. Read manga and digital books page by page with a smooth, realistic 3D book reader on any device.',DT='Read Manga Online Free';
-const baseUrl=s=>(s.url||(s.domain?`https://${s.domain.trim().toLowerCase()}/`:autoUrl())).replace(/index\.html$/,'').replace(/\/?$/,'/');
+const baseUrl=s=>((s.domain&&s.domain.trim()?`https://${s.domain.trim().toLowerCase()}/`:s.url)||autoUrl()).replace(/index\.html$/,'').replace(/\/?$/,'/');
 const frontP=k=>`books/${k.slug}/${k.swap?'back':'front'}.${k.ext}`;
 function seoBlock(o){const s=o.site,base=baseUrl(s),t=s.title||'B-Manga',tg=s.tagline!==undefined?s.tagline:DT,full=tg?`${t} — ${tg}`:t,d=s.desc||DD,abs=p=>p?(/^https?:/.test(p)?p:base+p.split('?')[0].replace(/^\.?\//,'')):'',img=abs(s.og||s.logo||(o.books[0]?frontP(o.books[0]):'')),ix=s.index!==false;
  const ld={'@context':'https://schema.org','@graph':[{'@type':'WebSite','@id':base+'#website','url':base,'name':t,'alternateName':full,'description':d,'inLanguage':'en'},{'@type':'Organization','@id':base+'#org','name':t,'url':base,'logo':abs(s.logo||s.favicon)||undefined},{'@type':'ItemList','name':t+' library','numberOfItems':o.books.length,'itemListElement':o.books.map((k,i)=>({'@type':'ListItem','position':i+1,'item':{'@type':'Book','name':k.title,'url':base+'#'+k.slug,'image':abs(frontP(k)),'author':k.author?{'@type':'Person','name':k.author}:undefined,'description':k.desc||undefined,'numberOfPages':k.n,'genre':k.genre?k.genre.split(',').map(x=>x.trim()).filter(Boolean):undefined,'inLanguage':k.lang||undefined,'datePublished':k.year?String(k.year):undefined,'bookFormat':'https://schema.org/EBook'}}))}]};
@@ -185,8 +206,8 @@ const idb=(m,k,v)=>new Promise(r=>{try{const q=indexedDB.open('bm',1);q.onupgrad
 async function fmt(){const web=await new Promise(r=>{const c=cv(1,1);c.toBlob(b=>r(!!b&&b.type==='image/webp'),'image/webp')}),png=$('bq').value==='png';return{Q:png?undefined:(+$('bq').value||.98),ext:png?'png':web?'webp':'jpg',px:web?'webp':'jpg'}}
 const buildOut=()=>{const keep=draft.books.filter(b=>!b._del).map(b=>{const o=Object.fromEntries(Object.entries(b).filter(([k])=>k[0]!=='_'));if(!o.sec)delete o.sec;return o}),site={...draft.site,nav:clean(draft.site.nav),links:clean(draft.site.links)};return{site,sections:draft.sections.map(s=>({id:s.id,name:(s.name||'').trim()||'Untitled',desc:(s.desc||'').trim()})),books:keep}};
 /* prepare one book: cover, previews, upload its files */
-async function prep(b,f,dels){const j=b._job,o=lib.books.find(x=>x.slug===b.slug),base=`books/${b.slug}/`,F=[],ext=b.ext||f.ext,px=b.px||f.px,T=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg',Q=ext==='png'?undefined:f.Q||.98,TT=px==='webp'?'image/webp':'image/jpeg';
- if(j.cf||j.respine)await run('cov',async()=>{let cf=j.cf;if(!cf){const r=await fetch(`${base}front.${ext}?v=${b.v||b.created}&r=${Date.now()}`);if(!r.ok)throw new Error('cover not found');cf=await r.blob()}
+async function prep(b,f,dels){const j=b._job,o=lib.books.find(x=>x.slug===b.slug),base=`books/${b.slug}/`,F=[],ext=b.ext||f.ext,px=j.pf?f.px:b.px,T=ext==='png'?'image/png':ext==='webp'?'image/webp':'image/jpeg',Q=ext==='png'?undefined:f.Q||.98,TT=px==='webp'?'image/webp':'image/jpeg';
+ if(j.cf||j.respine)await run('cov',async()=>{let cf=j.cf;if(!cf){cf=await ghBlob(`${base}front.${ext}`)}
   const c=await covers(cf,!!(j.cf&&j.wrap),j.sp||1.6,j.lay||'bsf',b.spc||'#1a2a44',b.title,b.desc||'',x=>blobOf(x,T,Q));
   F.push({path:`${base}front.${ext}`,blob:c.front},{path:`${base}back.${ext}`,blob:c.back},{path:`${base}spine.${ext}`,blob:c.spine});Object.assign(b,{ratio:c.ratio,lq:c.lq,col:c.col,sol:!(j.cf&&j.wrap)});adv('cov')});
  if(j.pf)await run('ren',async()=>{const pg=await thumbs(j.pf,c=>blobOf(c,TT,.82),()=>adv('ren'));pg.th.forEach((x,i)=>F.push({path:`${base}thumbs/${pad(i+1)}.${px}`,blob:x}));Object.assign(b,{n:pg.n,pr:pg.pr,q:0});if(b.sauto!==false)b.spine=autoMm(pg.n)});
@@ -198,8 +219,8 @@ async function upgrade(slug,file,W,T,Q){const bk=lib.books.find(b=>b.slug===slug
   for(let s=(bk.q||0)+1;s<=n;s+=CH){const e=Math.min(n,s+CH-1),F=[];
    for(let i=s;i<=e;i++){const p=await pdf.getPage(i),v0=p.getViewport({scale:1}),v=p.getViewport({scale:W/v0.width}),c=cv(v.width,v.height);
     await p.render({canvasContext:c.getContext('2d'),viewport:v}).promise;F.push({path:`books/${slug}/pages/${pad(i)}.${bk.ext}`,blob:await blobOf(c,T,Q)});c.width=c.height=1;adv('full')}
-   const L=cl(lib);L.books.find(b=>b.slug===slug).q=e;F.push({path:'library.json',text:JSON.stringify(L,null,2)});
-   await rt(()=>commit(F,[],`Full quality ${e}/${n}`));bk.q=e;const d=draft.books.find(b=>b.slug===slug);if(d)d.q=e}});await idb('del',slug);return true}
+   const L=cl(lib);L.books.find(b=>b.slug===slug).q=e;const lj=JSON.stringify(L,null,2);F.push({path:'library.json',text:lj});
+   await rt(()=>commit(F,[],`Full quality ${e}/${n}`));lastRemote=lj;bk.q=e;const d=draft.books.find(b=>b.slug===slug);if(d)d.q=e}});await idb('del',slug);return true}
  catch(e){toast('Full quality paused: '+e.message+' — resume from Library → Edit.');return false}}
 async function manualFull(b,file){if(busy)return toast('Another job is running.');const[T,Q]=tq(b.ext);pmInit({full:b.n-(b.q||0)},false);busy=true;let ok=false;try{ok=await withLock(()=>upgrade(b.slug,file,+$('bw2').value,T,Q))}finally{pmEnd(ok?'Full quality ready ✓':'Paused',ok);render()}}
 async function resumeFull(){const J=[];for(const b of lib.books.filter(b=>b.q!=null&&b.q<b.n)){const f=await idb('get',b.slug);if(f)J.push({b,f})}if(!J.length||busy)return;
@@ -209,13 +230,14 @@ $('sv').onclick=()=>{if(dirty&&!upg)publish()};
 async function publish(){const jb=draft.books.filter(b=>b._job&&!b._del&&(b._job.cf||b._job.pf||b._job.respine)),f=await fmt(),pj=jb.filter(b=>b._job.pf),cj=jb.filter(b=>b._job.cf||b._job.respine);
  const nPg=pj.reduce((a,b)=>a+b._job.n,0),nUp=jb.reduce((a,b)=>a+((b._job.cf||b._job.respine)?3:0)+(b._job.pf?b._job.n:0),0);
  pmInit({cov:cj.length,ren:nPg,upl:nUp,pub:1,full:nPg},true);busy=true;upg='Starting…';status();$('sv').textContent='Saving…';let ok=true,fj=[];
- try{await withLock(async()=>{const dels=[];for(const b of jb)await prep(b,f,dels);
+ try{await withLock(async()=>{{const r0=await ghT(`/contents/library.json?ref=${cfg.b}`).catch(()=>null);if(r0!==null&&lastRemote&&r0!==lastRemote&&!confirm('The library was changed somewhere else (another device or tab). Saving now will overwrite those changes. Continue?'))throw new Error('cancelled — reload Studio to get the latest library')}
+   const dels=[];for(const b of jb)await prep(b,f,dels);
    draft.books.filter(b=>b._del&&!b._new).forEach(b=>dels.push(...paths(lib.books.find(x=>x.slug===b.slug)||b)));
    const out=buildOut(),site=out.site,files=pend.filter(x=>x.path.startsWith('assets/'));
-   files.push({path:'library.json',text:JSON.stringify(out,null,2)},{path:'sitemap.xml',text:sitemap(out)},{path:'robots.txt',text:robots(site)});
+   const lt=JSON.stringify(out,null,2);files.push({path:'library.json',text:lt},{path:'sitemap.xml',text:sitemap(out)},{path:'robots.txt',text:robots(site)});
    if(site.domain&&site.domain.trim())files.push({path:'CNAME',text:site.domain.trim().toLowerCase()+'\n'});else if(lib.site.domain)dels.push('CNAME');
    try{const t=await ghT(`/contents/index.html?ref=${cfg.b}`);if(/<!--SEO-->[\s\S]*?<!--\/SEO-->/.test(t)){let n=t.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/,()=>seoBlock(out));n=n.replace(/<!--BK-->[\s\S]*?<!--\/BK-->/,()=>bkBlock(out));files.push({path:'index.html',text:n})}}catch(e){}
-   await run('pub',()=>commit(files,dels,'Update library',null));adv('pub');
+   await run('pub',()=>commit(files,dels,'Update library',null));adv('pub');lastRemote=lt;
    fj=pj.map(b=>({slug:b.slug,file:b._job.pf,W:b._job.W||2000}));
    lib=cl(out);draft=cl(out);pend=[];dirty=false;fill();render();secs();
    $('pt').textContent=fj.length?'Books are live ✓ — full quality is uploading in the background':'Published ✓';$('phid').hidden=false;$('phid').textContent='Hide';
@@ -223,7 +245,7 @@ async function publish(){const jb=draft.books.filter(b=>b._job&&!b._del&&(b._job
    for(const j of fj){const bk=lib.books.find(x=>x.slug===j.slug);ok=(await upgrade(j.slug,j.file,j.W,...tq(bk.ext)))&&ok}})}
  catch(e){ok=false;toast('Save failed: '+e.message);pmEnd('Save failed: '+e.message,false);$('sv').textContent='Save changes';status();return}
  $('sv').textContent='Save changes';pmEnd(ok?(fj.length?'All done ✓ — full quality ready':'Published ✓'):'Published ✓ — full quality paused',ok);render()}
-$('dc').onclick=()=>{if(!confirm('Discard all unsaved changes?'))return;draft=cl(lib);pend=[];dirty=false;fill();render();secs();status();toast('Changes discarded')};
+$('dc').onclick=()=>{if(!confirm('Discard all unsaved changes?'))return;draft=cl(lib);pend=[];dirty=false;sel.clear();OPEN.clear();fill();render();secs();status();toast('Changes discarded')};
 /* ---------- drag & drop + image helpers ---------- */
 function dz(id,cb){const d=$(id),i=d.querySelector('input');['dragover','dragenter'].forEach(e=>d.addEventListener(e,x=>{x.preventDefault();d.classList.add('ov')}));['dragleave','drop'].forEach(e=>d.addEventListener(e,()=>d.classList.remove('ov')));
  d.addEventListener('drop',x=>{x.preventDefault();if(x.dataTransfer.files.length){i.files=x.dataTransfer.files;i.dispatchEvent(new Event('change'))}});i.onchange=()=>i.files[0]&&cb(i.files[0],d)}
