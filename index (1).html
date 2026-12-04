@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Bookshelf</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+:root{--bg:#f4f1ec;--fg:#1d2430;--mu:#6b7380;--cd:#fff;--bd:#e2ddd4;--ac:#b8862b;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#10141b;--fg:#e9edf3;--mu:#8e98a8;--cd:#1a212b;--bd:#2a3340}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+header,main,footer{max-width:1100px;margin:auto;padding:0 24px}header{padding-top:56px;padding-bottom:28px}
+h1{font:700 clamp(30px,5vw,46px)/1.1 Georgia,serif;margin:0 0 10px}header p{color:var(--mu);margin:0;max-width:560px}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mu);border-bottom:1px solid var(--bd);padding-bottom:10px;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px}
+.card{background:var(--cd);border:1px solid var(--bd);border-radius:16px;padding:30px 16px 20px;text-align:center;transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 32px #0002}
+.stg{perspective:900px;display:flex;justify-content:center;margin-bottom:22px}
+.card h3{margin:0 0 2px;font:600 17px Georgia,serif}.card small{color:var(--mu);display:block}
+.btn{margin-top:14px;background:var(--ac);color:#fff;border:0;border-radius:999px;padding:9px 22px;font:600 14px inherit;font-family:inherit;cursor:pointer}
+.bk{position:relative;width:var(--w);height:var(--h);transform-style:preserve-3d;transform:rotateY(-26deg);transition:transform .6s}
+.card:hover .bk{transform:rotateY(-10deg)}.bk.rtl{transform:rotateY(26deg)}.card:hover .bk.rtl{transform:rotateY(10deg)}
+.bk>i{position:absolute;display:block;background-size:100% 100%;background-color:#f1ede1}
+.fr{inset:0;transform:translateZ(calc(var(--d)/2))}.bc{inset:0;transform:rotateY(180deg) translateZ(calc(var(--d)/2))}
+.sp,.pg{width:var(--d);height:100%;left:calc(50% - var(--d)/2)}
+.sp{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}.pg{transform:rotateY(90deg) translateZ(calc(var(--w)/2));background:repeating-linear-gradient(90deg,#f6f2e7 0 1px,#d9d3c1 1px 2px)}
+.rtl .sp{transform:rotateY(90deg) translateZ(calc(var(--w)/2))}.rtl .pg{transform:rotateY(-90deg) translateZ(calc(var(--w)/2))}
+.tp,.bt{width:100%;height:var(--d);top:calc(50% - var(--d)/2);background:#ece7d8}
+.tp{transform:rotateX(90deg) translateZ(calc(var(--h)/2))}.bt{transform:rotateX(-90deg) translateZ(calc(var(--h)/2))}
+.empty{text-align:center;color:var(--mu);padding:70px 0}.empty a{color:var(--ac)}
+footer{color:var(--mu);font-size:13px;padding-top:30px;padding-bottom:40px}
+#rd{position:fixed;inset:0;background:#0c0f14;z-index:9;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}#rd[hidden]{display:none}
+.rb{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#e9edf3;font-size:14px}
+.rb button{background:#202833;color:#e9edf3;border:1px solid #344052;border-radius:8px;padding:8px 14px;font:inherit;cursor:pointer}
+#fl{flex:1;min-height:0;display:flex;align-items:center;justify-content:center;overflow:hidden}
+</style></head><body>
+<header><h1 id="t">Bookshelf</h1><p id="s">Your personal digital library.</p></header>
+<main><h2>Library</h2><div class="grid" id="g"></div></main>
+<footer>Books are stored privately in this browser. Manage them in the <a href="admin.html" style="color:var(--ac)">Admin panel</a>.</footer>
+<div id="rd" hidden><div class="rb"><button id="rx">✕ Close</button><span id="rt"></span><span id="rc"></span><button id="rf">Fullscreen</button></div><div id="fl"></div>
+<div class="rb" style="justify-content:center"><button id="rp">‹ Previous</button><button id="rn">Next ›</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+const DB=()=>new Promise((a,b)=>{const r=indexedDB.open('bookshelf',1);r.onupgradeneeded=()=>{r.result.createObjectStore('books',{keyPath:'id'});r.result.createObjectStore('kv')};r.onsuccess=()=>a(r.result);r.onerror=()=>b(r.error)});
+const tx=async(s,m,f)=>{const d=await DB();return new Promise((a,b)=>{const t=d.transaction(s,m),o=f(t.objectStore(s));t.oncomplete=()=>a(o.result);t.onerror=()=>b(t.error)})};
+const $=i=>document.getElementById(i);let pf=null,cur=null;
+function b3d(b,w){const h=w*b.ratio,d=Math.max(8,Math.min(34,w*(b.spine||5)/148)),e=document.createElement('div');e.className='bk'+(b.dir==='rtl'?' rtl':'');e.style.cssText=`--w:${w}px;--h:${h}px;--d:${d}px`;
+e.innerHTML=`<i class="fr" style="background-image:url(${b.front})"></i><i class="bc" style="background-image:url(${b.back})"></i><i class="sp" style="background-image:url(${b.spine})"></i><i class="pg"></i><i class="tp"></i><i class="bt"></i>`;return e}
+async function init(){
+ const st=await tx('kv','readonly',s=>s.get('site'))||{};
+ if(st.title){$('t').textContent=st.title;document.title=st.title}if(st.tagline)$('s').textContent=st.tagline;if(st.accent)document.documentElement.style.setProperty('--ac',st.accent);
+ const books=(await tx('books','readonly',s=>s.getAll())).sort((a,b)=>b.created-a.created),g=$('g');
+ if(!books.length){g.outerHTML='<div class="empty">Your library is empty.<br>Open the <a href="admin.html">Admin panel</a> to add your first book.</div>';return}
+ books.forEach(b=>{const c=document.createElement('div');c.className='card';const s=document.createElement('div');s.className='stg';s.append(b3d(b,150));c.append(s);
+  c.insertAdjacentHTML('beforeend',`<h3></h3><small></small><small>${b.pages.length} pages · ${b.dir==='rtl'?'Right to left':'Left to right'}</small><button class="btn">Read now</button>`);
+  c.querySelector('h3').textContent=b.title;c.querySelector('small').textContent=b.author||'';c.querySelector('.btn').onclick=()=>open(b);g.append(c)})
+}
+function lab(){if(!pf||!cur)return;const n=pf.getPageCount(),i=pf.getCurrentPageIndex();$('rc').textContent=((cur.dir==='rtl'?n-1-i:i)+1)+' / '+n}
+function open(b){cur=b;const rtl=b.dir==='rtl',list=[b.front,...b.pages,b.back],arr=rtl?[...list].reverse():list;$('rd').hidden=false;$('rt').textContent=b.title;$('fl').innerHTML='';
+ const el=document.createElement('div');$('fl').append(el);const im=new Image();
+ im.onload=()=>{pf=new St.PageFlip(el,{width:im.naturalWidth,height:im.naturalHeight,size:'stretch',minWidth:200,maxWidth:900,minHeight:280,maxHeight:1300,showCover:true,flippingTime:750,maxShadowOpacity:.5,mobileScrollSupport:false});
+  pf.loadFromImages(arr);pf.on('flip',lab);if(rtl)setTimeout(()=>{pf.turnToPage(arr.length-1);lab()},50);else lab()};im.src=b.pages[0]||b.front}
+const nx=()=>cur&&(cur.dir==='rtl'?pf.flipPrev():pf.flipNext()),pv=()=>cur&&(cur.dir==='rtl'?pf.flipNext():pf.flipPrev());
+$('rn').onclick=nx;$('rp').onclick=pv;$('rx').onclick=()=>{$('rd').hidden=true;pf&&pf.destroy();pf=cur=null;document.fullscreenElement&&document.exitFullscreen()};
+$('rf').onclick=()=>document.fullscreenElement?document.exitFullscreen():$('rd').requestFullscreen&&$('rd').requestFullscreen();
+addEventListener('keydown',e=>{if($('rd').hidden)return;if(e.key==='ArrowRight')(cur.dir==='rtl'?pv:nx)();if(e.key==='ArrowLeft')(cur.dir==='rtl'?nx:pv)();if(e.key==='Escape')$('rx').click()});
+init();
+</script></body></html>
