@@ -2,8 +2,13 @@
   "site": {
     "title": "B-Manga",
     "tagline": "B-Manga BD",
-    "accent": "#ff0000"
+    "accent": "#ff0000",
+    "about": "B-Manga — বিনামূল্যে অনলাইনে মাঙ্গা ও বই পড়ুন, যেকোনো ডিভাইসে।",
+    "links": [],
+    "credit": "DESIGN BY RAFID AHAMMED",
+    "nav": []
   },
+  "sections": [],
   "books": [
     {
       "slug": "boruto-two-blue-vortex-vol-1",
