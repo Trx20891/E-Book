@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://Trx20891.github.io/E-BooK/sitemap.xml
+Sitemap: https://b-manga.goldenerabd.shop/sitemap.xml

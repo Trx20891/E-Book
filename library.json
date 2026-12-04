@@ -4,9 +4,19 @@
     "tagline": "B-Manga BD",
     "accent": "#ff0000",
     "about": "B-Manga — বিনামূল্যে অনলাইনে মাঙ্গা ও বই পড়ুন, যেকোনো ডিভাইসে।",
-    "links": [],
+    "links": [
+      {
+        "t": "Facebook",
+        "u": "https://www.facebook.com/share/1Eopc59XQC/"
+      }
+    ],
     "credit": "DESIGN BY RAFID AHAMMED",
-    "nav": []
+    "nav": [],
+    "logo": "assets/logo.png?v=1796384240478",
+    "favicon": "assets/favicon.png?v=1796384244465",
+    "og": "assets/og.jpg?v=1796384247121",
+    "glass": true,
+    "domain": "b-manga.goldenerabd.shop"
   },
   "sections": [],
   "books": [
