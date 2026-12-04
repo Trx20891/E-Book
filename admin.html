@@ -41,7 +41,7 @@ main{max-width:860px;margin:auto;padding:26px 20px 90px}.pn{padding:26px;margin-
 <div class="r"><div><label>Title</label><input id="bt"></div><div><label>Author</label><input id="ba"></div></div><label>Description</label><textarea id="bd" rows="3"></textarea>
 <div class="r" style="margin-top:14px"><div><label>Cover image</label><label class="drop" id="dc1"><img hidden><span><b>Choose</b> or drop an image</span><input id="bc" type="file" accept="image/*"></label></div>
 <div><label>Book PDF</label><label class="drop" id="dc2"><span><b>Choose</b> or drop a PDF</span><input id="bp" type="file" accept="application/pdf"></label></div></div>
-<label class="chk"><input id="bw" type="checkbox"> Cover is a full wrap (back + spine + front)</label>
+<label class="chk"><input id="bw" type="checkbox"> Cover is a full wrap (back + spine + front)</label><label>Wrap layout (left → right)</label><select id="bl"><option value="bsf">Back · Spine · Front (standard)</option><option value="fsb">Front · Spine · Back (Japanese)</option></select>
 <div class="r"><div><label>Spine share of wrap (%)</label><input id="bs" type="number" value="1.6" step="0.1" min="0.5" max="10"></div><div><label>Real spine thickness (mm)</label><input id="bm" type="number" value="5" step="0.5" min="2" max="30"></div></div>
 <div class="r"><div><label>Reading direction</label><select id="bdir"><option value="ltr">Left to right</option><option value="rtl">Right to left (manga)</option></select></div><div><label>Spine colour (front-only covers)</label><input id="bk" type="color" value="#1a2a44"></div></div>
 <div class="r"><div><label>Page width</label><select id="bw2"><option value="1600">1600 px</option><option value="2000" selected>2000 px · recommended</option><option value="2600">2600 px · largest</option></select></div><div><label>Quality</label><select id="bq"><option value="0.98" selected>Maximum · 98%</option><option value="png">Lossless PNG · huge files</option><option value="0.9">Balanced · 90%</option></select></div></div>
@@ -98,8 +98,8 @@ const sc=(c,w)=>{if(c.width<=w)return c;const o=cv(w,c.height*w/c.width),x=o.get
 const crop=(im,sx,sw)=>{const c=cv(sw,im.naturalHeight);c.getContext('2d').drawImage(im,sx,0,sw,im.naturalHeight,0,0,c.width,c.height);return c};
 const solid=(col,w,h,fn)=>{const c=cv(w,h),x=c.getContext('2d');x.fillStyle=col;x.fillRect(0,0,w,h);fn&&fn(x,w,h);return c};
 function wrapT(x,t,px,py,mw,lh){let l='';for(const w of t.split(/\s+/)){const s=l+w+' ';if(x.measureText(s).width>mw&&l){x.fillText(l,px,py);py+=lh;l=w+' '}else l=s}x.fillText(l,px,py)}
-async function covers(f,wrap,sp,dir,col,title,desc,enc){const im=await img(f),W=im.naturalWidth,H=im.naturalHeight;let fr,bk,spn,fw=W;
- if(wrap){const sw=W*sp/100;fw=(W-sw)/2;const a=crop(im,0,fw),s=crop(im,fw,sw),b=crop(im,fw+sw,fw);[fr,spn,bk]=dir==='rtl'?[a,s,b]:[b,s,a]}else fr=crop(im,0,W);
+async function covers(f,wrap,sp,lay,col,title,desc,enc){const im=await img(f),W=im.naturalWidth,H=im.naturalHeight;let fr,bk,spn,fw=W;
+ if(wrap){const sw=W*sp/100;fw=(W-sw)/2;const a=crop(im,0,fw),s=crop(im,fw,sw),b=crop(im,fw+sw,fw);[fr,spn,bk]=lay==='fsb'?[a,s,b]:[b,s,a]}else fr=crop(im,0,W);
  const ratio=H/fw,F=1200,FH=Math.round(F*ratio);
  spn=spn||solid(col,100,FH,(x,w,h)=>{x.translate(w/2,h/2);x.rotate(Math.PI/2);x.fillStyle='#fff';x.font='bold 54px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText(title.slice(0,40),0,0)});
  bk=bk||solid(col,F,FH,(x,w)=>{x.fillStyle='#fff';x.font='bold 56px Georgia';x.fillText(title.slice(0,24),90,170);x.font='34px Georgia';wrapT(x,desc,90,250,w-180,50)});
@@ -112,7 +112,7 @@ $('go2').onclick=async()=>{const t=$('bt').value.trim(),cf=$('bc').files[0],pf=$
  const web=await new Promise(r=>{const c=cv(1,1);c.toBlob(b=>r(!!b&&b.type==='image/webp'),'image/webp')}),png=$('bq').value==='png',Q=png?undefined:+$('bq').value,T=png?'image/png':web?'image/webp':'image/jpeg',ext=png?'png':web?'webp':'jpg',TT=web?'image/webp':'image/jpeg',px=web?'webp':'jpg';
  const enc=c=>blobOf(c,T,Q),tenc=c=>blobOf(c,TT,.8);let slug=t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'book';if(draft.books.some(b=>b.slug===slug))slug+='-'+Date.now().toString(36).slice(-4);
  $('go2').disabled=true;$('pb').hidden=false;const bar=$('pb').firstChild,dir=$('bdir').value;
- try{m.textContent='Preparing cover…';const c=await covers(cf,$('bw').checked,+$('bs').value,dir,$('bk').value,t,$('bd').value||'',enc);
+ try{m.textContent='Preparing cover…';const c=await covers(cf,$('bw').checked,+$('bs').value,$('bl').value,$('bk').value,t,$('bd').value||'',enc);
   const pg=await pages(pf,+$('bw2').value,enc,tenc,(i,n)=>{bar.style.width=i/n*100+'%';m.textContent=`Rendering page ${i} of ${n}…`});
   const base=`books/${slug}/`,F=[{path:base+'front.'+ext,blob:c.front},{path:base+'back.'+ext,blob:c.back},{path:base+'spine.'+ext,blob:c.spine}];pg.out.forEach((b,i)=>F.push({path:`${base}pages/${pad(i+1)}.${ext}`,blob:b}));pg.th.forEach((b,i)=>F.push({path:`${base}thumbs/${pad(i+1)}.${px}`,blob:b}));
   pend.push(...F);draft.books.push({slug,title:t,author:$('ba').value.trim(),desc:$('bd').value.trim(),dir,spine:+$('bm').value,ratio:c.ratio,pr:pg.pr,n:pg.out.length,ext,px,created:Date.now(),lq:c.lq,col:c.col,_new:true,_u:URL.createObjectURL(c.front)});
