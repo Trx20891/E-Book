@@ -1,7 +1,7 @@
 {
   "site": {
     "title": "B-Manga",
-    "tagline": "B-Manga BD",
+    "tagline": "",
     "accent": "#ff0000",
     "about": "B-Manga — বিনামূল্যে অনলাইনে মাঙ্গা ও বই পড়ুন, যেকোনো ডিভাইসে।",
     "links": [
@@ -37,6 +37,11 @@
     {
       "id": "smx8xiqkcdwz",
       "name": "Islamic",
+      "desc": ""
+    },
+    {
+      "id": "smx93t7bu6p8",
+      "name": "Academy",
       "desc": ""
     }
   ],
