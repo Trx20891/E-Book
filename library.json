@@ -4,5 +4,19 @@
     "tagline": "B-Manga BD",
     "accent": "#ff0000"
   },
-  "books": []
+  "books": [
+    {
+      "slug": "boruto-two-blue-vortex-vol-1",
+      "title": "boruto two blue vortex vol 1",
+      "author": "Masashi Kishimoto",
+      "desc": "The lost power of the past, the new fight of the future.\nWhere did the familiar world vanish?\nCaught between the trust of friends and the\nconspiracies of enemies, Boruto has been force to choose a new path today, To save his own existence and his loved ones, will he be able to\nprotect everyone from this destruction?\nA new chapter, a new fight begins",
+      "dir": "rtl",
+      "spine": 5,
+      "ratio": 1.4297729184188395,
+      "pr": 1.4188461538461539,
+      "n": 52,
+      "ext": "png",
+      "created": 1796360606028
+    }
+  ]
 }
