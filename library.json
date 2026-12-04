@@ -11,7 +11,12 @@
       }
     ],
     "credit": "DESIGN BY RAFID AHAMMED",
-    "nav": [],
+    "nav": [
+      {
+        "t": "Shop Anything",
+        "u": "goldenerabd.shop"
+      }
+    ],
     "logo": "assets/logo.png?v=1796384240478",
     "favicon": "assets/favicon.png?v=1796384244465",
     "og": "assets/og.jpg?v=1796384247121",
